@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { mockBuild } from "../../mocks/build.mock";
+import { getCurrentWindow } from "@tauri-apps/api/window";
 
 export default function OverlayPage() {
   const [stepIndex, setStepIndex] = useState(0);
@@ -8,7 +9,30 @@ export default function OverlayPage() {
 
   return (
     <div>
-      <h1>{mockBuild.title}</h1>
+      <header className="flex items-center gap-2">
+        <h1
+          className="m-0 flex-1 cursor-move select-none py-2"
+          onMouseDown={(event) => {
+            if (event.button === 0) {
+              void getCurrentWindow().startDragging().catch(console.error);
+            }
+          }}
+        >
+          {mockBuild.title}
+        </h1>
+
+        <button
+          type="button"
+          aria-label="Close overlay"
+          className="focus-visible:outline-2"
+          onClick={() => {
+            void getCurrentWindow().close().catch(console.error);
+          }}
+        >
+          x
+        </button>
+      </header>
+
       <p>
         Step {stepIndex + 1} of {mockBuild.steps.length}
       </p>

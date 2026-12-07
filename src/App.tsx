@@ -1,26 +1,19 @@
-import { WebviewWindow } from "@tauri-apps/api/webviewWindow";
+import { invoke } from "@tauri-apps/api/core";
+import { useRef } from "react";
 
 function App() {
-  async function createOverlay() {
-    const existing = await WebviewWindow.getByLabel("overlay");
+  const openingOverlay = useRef(false);
 
-    if (existing) {
-      await existing.show();
-      await existing.setFocus();
-    } else {
-      const overlay = new WebviewWindow("overlay", {
-        url: "/overlay",
-        width: 300,
-        height: 400,
-        decorations: false,
-        transparent: true,
-        alwaysOnTop: true,
-        skipTaskbar: true,
-        shadow: true,
-      });
+  async function openOverlay() {
+    if (openingOverlay.current) return;
 
-      overlay.once("tauri://created", () => console.log("window created"));
-      overlay.once("tauri://error", (e) => console.error(e));
+    openingOverlay.current = true;
+    try {
+      await invoke("open_overlay");
+    } catch (error) {
+      console.error("Could not open the overlay", error);
+    } finally {
+      openingOverlay.current = false;
     }
   }
 
@@ -31,7 +24,7 @@ function App() {
       <button
         type="button"
         className="bg-amber-700 font-bold"
-        onClick={() => createOverlay()}
+        onClick={openOverlay}
       >
         Create Overlay
       </button>
