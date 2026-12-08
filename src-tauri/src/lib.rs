@@ -1,6 +1,14 @@
 use std::sync::Mutex;
 
-use tauri::{AppHandle, Manager, PhysicalPosition, WebviewUrl, WebviewWindowBuilder, WindowEvent};
+use tauri::{
+    AppHandle, Manager, PhysicalPosition, State, WebviewUrl, WebviewWindow, WebviewWindowBuilder,
+    WindowEvent,
+};
+
+mod aoe_companion;
+mod guide_session;
+
+const MAIN_LABEL: &str = "main";
 
 const OVERLAY_LABEL: &str = "overlay";
 
@@ -14,7 +22,18 @@ fn another_greet(name: &str) -> String {
 }
 
 #[tauri::command]
-async fn open_overlay(app: AppHandle) -> Result<(), String> {
+async fn open_overlay(
+    app: AppHandle,
+    webview: WebviewWindow,
+    session: State<'_, guide_session::GuideSession>,
+) -> Result<(), String> {
+    if webview.label() != MAIN_LABEL {
+        return Err("Only the Floaty launcher can open the overlay.".into());
+    }
+    if !session.has_guide()? {
+        return Err("Import a guide before opening the overlay.".into());
+    }
+
     if let Some(overlay) = app.get_webview_window(OVERLAY_LABEL) {
         overlay.show().map_err(|error| error.to_string())?;
         return overlay.set_focus().map_err(|error| error.to_string());
@@ -38,7 +57,7 @@ async fn open_overlay(app: AppHandle) -> Result<(), String> {
 
     let overlay =
         WebviewWindowBuilder::new(&app, OVERLAY_LABEL, WebviewUrl::App("/overlay".into()))
-            .inner_size(300.0, 400.0)
+            .inner_size(300.0, 320.0)
             .decorations(false)
             .transparent(true)
             .always_on_top(true)
@@ -64,6 +83,7 @@ pub fn run() {
     tauri::Builder::default()
         .plugin(tauri_plugin_opener::init())
         .manage(OverlayPosition::default())
+        .manage(guide_session::GuideSession::default())
         .on_window_event(|window, event| {
             if window.label() == OVERLAY_LABEL
                 && matches!(event, WindowEvent::CloseRequested { .. })
@@ -73,7 +93,14 @@ pub fn run() {
                 *saved = Some(position);
             }
         })
-        .invoke_handler(tauri::generate_handler![another_greet, open_overlay])
+        .invoke_handler(tauri::generate_handler![
+            another_greet,
+            open_overlay,
+            aoe_companion::fetch_aoe_companion_guide,
+            guide_session::get_guide_session,
+            guide_session::replace_guide,
+            guide_session::move_guide_step
+        ])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");
 }

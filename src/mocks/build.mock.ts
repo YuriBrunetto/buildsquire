@@ -27,9 +27,11 @@ export const mockBuild: BuildOrder = {
           description: "Start two houses. Assign two villagers to one and the third villager to the other.",
           icon: "house",
           hotkeys: ["Q", "Q"],
-          followUp: {
-            description: "Move the builders to sheep once their houses are done.",
-          },
+          followUps: [
+            {
+              description: "Move the builders to sheep once their houses are done.",
+            },
+          ],
         },
       ],
     },
@@ -55,9 +57,11 @@ export const mockBuild: BuildOrder = {
           description: "Use villager 7 to build the first Lumber Camp.",
           icon: "lumber-camp",
           hotkeys: ["Q", "R"],
-          followUp: {
-            description: "Have the builder start chopping wood.",
-          },
+          followUps: [
+            {
+              description: "Have the builder start chopping wood.",
+            },
+          ],
         },
       ],
     },
@@ -107,9 +111,11 @@ export const mockBuild: BuildOrder = {
           description: "Use villager 12 to put up two houses near the berry bushes.",
           icon: "house",
           hotkeys: ["Q", "Q"],
-          followUp: {
-            description: "Have the builder start gathering berries.",
-          },
+          followUps: [
+            {
+              description: "Have the builder start gathering berries.",
+            },
+          ],
         },
       ],
     },
@@ -123,9 +129,11 @@ export const mockBuild: BuildOrder = {
           description: "Use villager 13 to place a Mill beside the berry bushes.",
           icon: "mill",
           hotkeys: ["Q", "W"],
-          followUp: {
-            description: "Have the builder join the berry gatherer.",
-          },
+          followUps: [
+            {
+              description: "Have the builder join the berry gatherer.",
+            },
+          ],
         },
       ],
     },
@@ -180,9 +188,11 @@ export const mockBuild: BuildOrder = {
           description: "Have villager 18 put up a second Lumber Camp.",
           icon: "lumber-camp",
           hotkeys: ["Q", "R"],
-          followUp: {
-            description: "Have the builder start chopping wood.",
-          },
+          followUps: [
+            {
+              description: "Have the builder start chopping wood.",
+            },
+          ],
         },
       ],
     },
@@ -243,9 +253,11 @@ export const mockBuild: BuildOrder = {
           description: "Put up a Stable as soon as you reach Feudal Age.",
           icon: "stable",
           hotkeys: ["W", "E"],
-          followUp: {
-            description: "Train two or three scouts, then raid the opponent's base.",
-          },
+          followUps: [
+            {
+              description: "Train two or three scouts, then raid the opponent's base.",
+            },
+          ],
         },
         {
           id: "move-shepherds-to-farms",

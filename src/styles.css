@@ -2,6 +2,7 @@
 
 @import "tailwindcss/theme.css" layer(theme);
 @import "./App.css" layer(components);
+@import "./launcher.css" layer(components);
 @import "tailwindcss/utilities.css" layer(utilities) source("./");
 
 @source "../index.html";

@@ -2,7 +2,8 @@ export type Age = "dark" | "feudal" | "castle" | "imperial";
 
 export interface VillagerRange {
   from: number;
-  to: number;
+  /** Omitted for an open-ended count such as 30+. */
+  to?: number;
 }
 
 export interface FollowUpAction {
@@ -15,7 +16,7 @@ export interface BuildAction {
   description: string;
   icon?: string;
   hotkeys?: string[];
-  followUp?: FollowUpAction;
+  followUps?: FollowUpAction[];
 }
 
 export interface BuildStep {
