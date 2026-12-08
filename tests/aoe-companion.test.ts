@@ -1,109 +1,100 @@
-import { parseAoeCompanionGuide } from "../src/importers/aoe-companion";
+import { expect, test, type Page } from "@playwright/test";
+import { action, communityGuide, essentialGuide, guide, marker, step } from "./fixtures/aoe-companion";
 
-function action(name: string, extra = ""): string {
-  return `<div class="build-action-card"><h5 class="build-action-card__name">${name}</h5>${extra}</div>`;
+function parseGuide(page: Page, { html, sourceUrl }: { html: string; sourceUrl: string }) {
+  return page.evaluate(async ({ html, sourceUrl, parserPath }) => {
+    const { parseAoeCompanionGuide } = await import(parserPath) as typeof import("../src/importers/aoe-companion");
+    return parseAoeCompanionGuide(html, sourceUrl);
+  }, { html, sourceUrl, parserPath: "/src/importers/aoe-companion.ts" });
 }
 
-function step(count: string, ...actions: string[]): string {
-  return `<div class="build-order-columns"><div class="build-order__step">
-    <div class="build-order__pop-counter">${count}</div>
-    <div class="build-order__actions-container">${actions.join("")}</div>
-  </div></div>`;
-}
+test.beforeEach(async ({ page }) => {
+  await page.goto("/tests/aoe-companion.html");
+});
 
-function marker(age: string): string {
-  return `<div class="build-marker"><h4 class="build-marker__heading">${age}</h4></div>`;
-}
+test("normalizes a community guide and skips its note row", async ({ page }) => {
+  expect(await parseGuide(page, communityGuide)).toStrictEqual({
+    id: "b/original-test",
+    title: "Practice & timing",
+    game: "aoe2",
+    sourceUrl: communityGuide.sourceUrl,
+    author: "Test Author",
+    steps: [
+      {
+        id: "step-1",
+        villagers: { from: 3, to: 3 },
+        actions: [{ id: "step-1-action-1", description: "Send scouts" }],
+      },
+      {
+        id: "step-2",
+        villagers: { from: 4, to: 6 },
+        actions: [{ id: "step-2-action-1", description: "Collect wood" }],
+      },
+    ],
+  });
+});
 
-function guide(title: string, ...rows: string[]): string {
-  return `<main><h1>${title}</h1><div class="build-order">${rows.join("")}</div></main>`;
-}
+test("normalizes an essential guide with repeated counts across ages and ordered follow-ups", async ({ page }) => {
+  expect(await parseGuide(page, essentialGuide)).toStrictEqual({
+    id: "build-guides/original-test",
+    title: "Town Center practice",
+    game: "aoe2",
+    sourceUrl: essentialGuide.sourceUrl,
+    steps: [
+      {
+        id: "step-1",
+        villagers: { from: 25, to: 25 },
+        age: "dark",
+        actions: [{ id: "step-1-action-1", description: "Queue up" }],
+      },
+      {
+        id: "step-2",
+        villagers: { from: 25, to: 25 },
+        age: "feudal",
+        actions: [
+          {
+            id: "step-2-action-1",
+            description: "Move two villagers. Construct a camp: Use open ground.",
+            followUps: [{ description: "Use <hotkey>." }, { description: "Start collecting." }],
+          },
+          { id: "step-2-action-2", description: "Start a second task" },
+        ],
+      },
+      {
+        id: "step-3",
+        villagers: { from: 30 },
+        age: "feudal",
+        actions: [{ id: "step-3-action-1", description: "Continue production" }],
+      },
+    ],
+  });
+});
 
-function equal(actual: unknown, expected: unknown): void {
-  if (JSON.stringify(actual) !== JSON.stringify(expected)) {
-    throw new Error(`Expected ${JSON.stringify(expected)}, received ${JSON.stringify(actual)}`);
-  }
-}
+test("extracts text from imported markup without adding it to the document", async ({ page }) => {
+  const html = guide("Imported text", step("3", action(
+    'Queue up <strong data-import-probe>now</strong><script>document.body.dataset.importExecuted = "yes"</script>',
+    '<p class="build-action-card__description">Continue<style>body { display: none; }</style>.</p>',
+  )));
 
-const communityUrl = "https://aoecompanion.com/b/original-test";
-const essentialUrl = "https://aoecompanion.com/build-guides/original-test";
-const result = document.querySelector("#result")!;
+  const build = await parseGuide(page, { html, sourceUrl: communityGuide.sourceUrl });
+  expect(build.steps[0].actions[0].description).toBe("Queue up now: Continue.");
+  await expect(page.locator("[data-import-probe], [data-import-executed]")).toHaveCount(0);
+});
 
-try {
-  const community = parseAoeCompanionGuide(
-    guide(
-      "Practice &amp; timing",
-      '<div class="build-order-columns__note"><div class="build-order__step">A note for the reader</div></div>',
-      step("3", action("Send scouts")),
-      step("4-6", action("Collect wood")),
-    ) + '<p class="community-build-meta__author">Build Guide by <strong>Test Author</strong></p>',
-    communityUrl,
-  );
-  equal(community.id, "b/original-test");
-  equal(community.title, "Practice & timing");
-  equal(community.author, "Test Author");
-  equal(community.sourceUrl, communityUrl);
-  equal(community.steps.map((entry) => entry.villagers), [{ from: 3, to: 3 }, { from: 4, to: 6 }]);
-  equal("age" in community.steps[0], false);
-  equal("followUps" in community.steps[0].actions[0], false);
+const malformedGuides = [
+  ["missing guide container", "<h1>Missing guide</h1>", "does not contain an AoE Companion guide"],
+  ["ambiguous guide containers", guide("Ambiguous") + guide("Duplicate"), "does not contain an AoE Companion guide"],
+  ["missing title", guide(" ", step("3", action("Try something"))), "does not contain an AoE Companion guide"],
+  ["no steps", guide("Empty guide", marker("Dark Age")), "does not contain any build steps"],
+  ["unrecognized count", guide("Broken count", step("some", action("Try something"))), "unrecognized villager count"],
+  ["descending range", guide("Backwards range", step("10–2", action("Try something"))), "invalid villager range"],
+  ["unsafe count", guide("Unsafe count", step("9007199254740992", action("Try something"))), "invalid villager range"],
+  ["no actions", guide("Missing actions", step("3")), "contains a step without actions"],
+  ["blank action", guide("Missing action text", step("3", action(" "))), "contains an action without text"],
+];
 
-  const essential = parseAoeCompanionGuide(
-    guide(
-      "Town Center practice",
-      marker("Dark Age"),
-      step("25", action("Queue up")),
-      marker("Feudal Age"),
-      step(
-        "25",
-        action("Construct a   camp", `
-          <ul class="build-action-card__from"><li><p>Move two villagers.</p></li></ul>
-          <p class="build-action-card__description">Use <strong>open ground</strong>.</p>
-          <ul class="build-action-card__later">
-            <li><i>arrow_forward</i><p>Use &lt;hotkey&gt;.</p></li>
-            <li><p>Start collecting.</p></li>
-          </ul>`),
-        action("Start a second task"),
-      ),
-      marker("Extra notes"),
-      step("30+", action("Continue production")),
-    ) + '<script>document.body.dataset.importExecuted = "yes"</script>',
-    essentialUrl,
-  );
-  equal(essential.id, "build-guides/original-test");
-  equal("author" in essential, false);
-  equal(essential.steps.map(({ id, villagers, age }) => ({ id, villagers, age })), [
-    { id: "step-1", villagers: { from: 25, to: 25 }, age: "dark" },
-    { id: "step-2", villagers: { from: 25, to: 25 }, age: "feudal" },
-    { id: "step-3", villagers: { from: 30 }, age: "feudal" },
-  ]);
-  equal(essential.steps[1].actions, [
-    {
-      id: "step-2-action-1",
-      description: "Move two villagers. Construct a camp: Use open ground.",
-      followUps: [{ description: "Use <hotkey>." }, { description: "Start collecting." }],
-    },
-    { id: "step-2-action-2", description: "Start a second task" },
-  ]);
-  equal(document.body.dataset.importExecuted, undefined);
-
-  for (const html of [
-    "<h1>Missing guide</h1>",
-    guide("Empty guide", marker("Dark Age")),
-    guide("Broken count", step("some", action("Try something"))),
-    guide("Backwards range", step("10–2", action("Try something"))),
-    guide("Missing actions", step("3")),
-    guide("Missing action text", step("3", action(" "))),
-  ]) {
-    let rejected = false;
-    try {
-      parseAoeCompanionGuide(html, essentialUrl);
-    } catch {
-      rejected = true;
-    }
-    equal(rejected, true);
-  }
-
-  result.textContent = "PASS: AoE Companion parser fixtures";
-} catch (error) {
-  result.textContent = `FAIL: ${error instanceof Error ? error.message : error}`;
+for (const [scenario, html, error] of malformedGuides) {
+  test(`rejects a guide with ${scenario}`, async ({ page }) => {
+    await expect(parseGuide(page, { html, sourceUrl: essentialGuide.sourceUrl })).rejects.toThrow(error);
+  });
 }

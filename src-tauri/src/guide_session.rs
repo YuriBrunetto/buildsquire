@@ -328,26 +328,73 @@ mod tests {
             .move_step(opened.generation, StepDirection::Next)
             .unwrap()
             .unwrap();
-        assert!(session.replace(build("empty-guide", 0)).is_err());
-        let restored = session.snapshot().unwrap().unwrap();
-        assert_eq!(restored.build.id, "guide");
-        assert_eq!(restored.step_index, 1);
-        assert_eq!(restored.revision, previous.revision);
+        let expected = serde_json::to_value(previous).unwrap();
+        let candidate = serde_json::to_value(build("candidate", 2)).unwrap();
+
+        for (field, invalid_value) in [
+            ("/id", json!(" ")),
+            ("/title", json!(" ")),
+            ("/game", json!(" ")),
+            ("/steps", json!([])),
+            ("/steps/1/id", json!(" ")),
+            ("/steps/1/villagers", json!({ "from": 9, "to": 8 })),
+            ("/steps/1/actions", json!([])),
+            ("/steps/1/actions/0/id", json!(" ")),
+            ("/steps/1/actions/0/description", json!(" ")),
+            ("/steps/1/actions/0/followUps/0/description", json!(" ")),
+        ] {
+            let mut invalid = candidate.clone();
+            *invalid.pointer_mut(field).unwrap() = invalid_value;
+            let invalid = serde_json::from_value(invalid).unwrap();
+            assert!(session.replace(invalid).is_err(), "accepted {field}");
+            assert_eq!(
+                serde_json::to_value(session.snapshot().unwrap().unwrap()).unwrap(),
+                expected,
+                "snapshot changed after rejecting {field}",
+            );
+        }
     }
 
     #[test]
     fn snapshot_serialization_preserves_shared_model_fields() {
-        let snapshot = GuideSession::default().replace(build("guide", 1)).unwrap();
-        let payload = serde_json::to_value(snapshot).unwrap();
-        assert_eq!(payload["stepIndex"], 0);
-        assert_eq!(payload["generation"], 1);
-        assert_eq!(payload["revision"], 1);
-        let step = &payload["build"]["steps"][0];
-        assert_eq!(step["villagers"], json!({ "from": 1 }));
+        let build = json!({
+            "id": "b/fixture",
+            "title": "Practice guide",
+            "game": "aoe2",
+            "sourceUrl": "https://aoecompanion.com/b/fixture",
+            "steps": [
+                {
+                    "id": "step-1",
+                    "villagers": { "from": 4, "to": 6 },
+                    "age": "dark",
+                    "actions": [{
+                        "id": "prepare",
+                        "description": "Prepare for the next step.",
+                        "followUps": [
+                            { "description": "Continue production." },
+                            { "description": "Send the scout." }
+                        ]
+                    }, { "id": "collect", "description": "Collect wood." }]
+                },
+                {
+                    "id": "step-2",
+                    "villagers": { "from": 30 },
+                    "actions": [{ "id": "collect", "description": "Collect food." }]
+                }
+            ]
+        });
+        let session = GuideSession::default();
+        let opened = session
+            .replace(serde_json::from_value(build.clone()).unwrap())
+            .unwrap();
+        let moved = session
+            .move_step(opened.generation, StepDirection::Next)
+            .unwrap()
+            .unwrap();
+
         assert_eq!(
-            step["actions"][0]["followUps"][0]["description"],
-            "Continue production."
+            serde_json::to_value(moved).unwrap(),
+            json!({ "build": build, "stepIndex": 1, "generation": 1, "revision": 2 }),
         );
-        assert!(step.get("age").is_none());
     }
 }
