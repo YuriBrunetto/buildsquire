@@ -73,6 +73,13 @@ Each item includes its completion check. Milestones 1 and 2 can proceed independ
   - Closing the overlay during the match left the game focused. Reopening on the desktop restored its position and step. Live guide replacement reused the same panel, and quitting Floaty with the panel open exited cleanly.
   - The rebuilt Floaty 0.1.0 arm64 release passed on macOS 27.2 (26B123) with game build 26272505 in the same **BO 05 [ARABIA] 21p Scouts** scenario. In **Full screen**, the panel remained above the focused 1920×1080 game, the first click advanced Franks 19 pop scouts from step 1 to step 2 without switching foreground apps, and a subsequent game click selected the Town Center. [macOS panel settings](src-tauri/src/macos_overlay.rs#L17)
 
+### 5. Prepare public distribution
+
+- [x] **F18 · Build the homepage.** Create the static site with the stacked-window logo, a real match capture, and a **Download coming soon** status for Apple Silicon Macs. Verify asset loading under a project path, desktop and mobile layout, keyboard navigation, and contrast. [Homepage](docs/index.html)
+  - The `/floaty/` preview loaded its local assets in WebKit from 320 to 1440 px. Chromium checks passed for keyboard navigation and 200% text sizing. The gameplay image comes from F15, with a separate mobile crop. The existing desktop frontend build passed.
+- [ ] **F19 · Publish the homepage.** Enable GitHub Pages for the static site. Open the project URL signed out, verify the page and assets load, and add the public homepage URL to the README.
+- [ ] **F20 · Enable the public download.** Publish the signed and notarized Apple Silicon `.dmg` to a public GitHub release. Download and install Floaty under default macOS security settings, and import one public guide. Replace the coming-soon status with the verified release link, then repeat the download path from the homepage signed out. Record the release tag, OS, and result here.
+
 ## Risks and mitigations
 
 | Risk | Mitigation |

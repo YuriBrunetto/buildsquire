@@ -1,6 +1,10 @@
-# Tauri + React + Typescript
+# Floaty
 
-This template should help get you started developing with Tauri, React and Typescript in Vite.
+Floaty is a desktop overlay for following Age of Empires II build orders from AoE Companion, one step at a time.
+
+## Homepage
+
+Preview the [homepage](docs/index.html) with `python3 -m http.server 4173 --directory docs`, then open [localhost:4173](http://localhost:4173). The static files in `docs/` can be published with GitHub Pages. The page shows **Download coming soon** for the Apple Silicon Mac build. Track the public release checks in the [distribution checklist](SPEC.md#5-prepare-public-distribution).
 
 ## Recommended IDE Setup
 

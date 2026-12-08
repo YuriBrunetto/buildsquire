@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <title>Floaty stacked windows</title>
+  <rect width="32" height="32" rx="9" fill="#89501f"/>
+  <g stroke="#fffaf1" stroke-width="2" stroke-linecap="round">
+    <rect x="6.5" y="12" width="14.5" height="12" rx="3" fill="none" stroke-opacity=".65"/>
+    <rect x="10" y="8" width="15.5" height="12" rx="3" fill="#89501f"/>
+    <path d="M10.5 12.5H25"/>
+  </g>
+</svg>
