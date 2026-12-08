@@ -217,7 +217,7 @@ test("keeps a replacement when an older overlay mount reply completes", async ({
 
 test("keeps newer progress when an older launcher mount reply completes", async ({ page, tauri }) => {
   const read = deferred<GuideSession>();
-  const launcher = await tauri(page, { get_guide_session: () => read.promise });
+  const launcher = await tauri(page, { get_guide_session: () => read.promise, list_saved_builds: () => [] });
   await page.goto("/");
   await expect.poll(() => launcher.callsFor("get_guide_session").length).toBe(1);
   await launcher.emit("guide-progress", guideSession(practice, 1, 2, 4));
@@ -244,12 +244,14 @@ test("syncs both windows and ignores an older move after live guide replacement"
   });
   const launcher = await tauri(page, {
     get_guide_session: () => previous,
+    list_saved_builds: () => [],
     fetch_aoe_companion_guide: () => essentialGuide,
     replace_guide: async ({ build }) => {
       const replacement = guideSession(build as BuildOrder, 0, 2, 6);
       await overlay.emit("guide-replaced", replacement);
       return replacement;
     },
+    save_build: () => [],
     open_overlay: () => undefined,
   });
   await Promise.all([page.goto("/"), overlayPage.goto("/overlay")]);

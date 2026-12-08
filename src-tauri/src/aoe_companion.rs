@@ -24,7 +24,7 @@ fn is_guide_url(url: &Url) -> bool {
         return false;
     }
 
-    let path = url.path().strip_suffix('/').unwrap_or(url.path());
+    let path = guide_path(url);
     let Some(slug) = path
         .strip_prefix("/b/")
         .or_else(|| path.strip_prefix("/build-guides/"))
@@ -37,6 +37,10 @@ fn is_guide_url(url: &Url) -> bool {
             .all(|byte| byte.is_ascii_alphanumeric() || byte == b'-')
 }
 
+fn guide_path(url: &Url) -> &str {
+    url.path().strip_suffix('/').unwrap_or(url.path())
+}
+
 fn parse_guide_url(input: &str) -> Result<Url, &'static str> {
     let mut url = Url::parse(input.trim())
         .ok()
@@ -44,6 +48,12 @@ fn parse_guide_url(input: &str) -> Result<Url, &'static str> {
         .ok_or("Enter a public HTTPS AoE Companion community or essential guide URL.")?;
     url.set_fragment(None);
     Ok(url)
+}
+
+pub(crate) fn guide_key(source_url: &str) -> Option<String> {
+    parse_guide_url(source_url)
+        .ok()
+        .map(|url| guide_path(&url).to_owned())
 }
 
 fn check_guide_redirect(url: &Url, hop: usize) -> Result<(), &'static str> {

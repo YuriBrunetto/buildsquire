@@ -1,15 +1,17 @@
 # Floaty MVP specification
 
-Floaty helps an Age of Empires II player follow a build order during a match. The player pastes a supported public AoE Companion guide URL into the launcher, selects **Import and open overlay**, and sees step 1 in a movable, always-on-top desktop window. The player advances with **Back** and **Next**. The release checks cover Windowed and Full screen mode in the native macOS edition of AoE II.
+Floaty helps an Age of Empires II player follow a build order during a match. The player imports a supported public AoE Companion guide URL or chooses a saved build from the launcher to open step 1 in a movable, always-on-top desktop window. The player advances with **Back** and **Next**. The release checks cover Windowed and Full screen mode in the native macOS edition of AoE II.
 
 ## MVP behavior
 
 - **Import.** Target AoE Companion community guides at `/b/<id>` and essential guides at `/build-guides/<slug>`. Verify both with the desktop client before promising support. Allow one import at a time. A valid import replaces the active guide and resets progress to step 1. [Community guide sample](https://aoecompanion.com/b/zhqw0x6kjq8) · [Essential guide sample](https://aoecompanion.com/build-guides/dark-age-rush-archers)
+- **Saved builds.** Automatically save the complete build order on this device after a successful import, even if the overlay fails to open. Show saved builds above the launcher import form, most recently imported first. Keep the form open when there are no saved builds and offer **Import build** to reveal it when the library is populated. Re-importing the same guide updates its saved copy and moves it to the top. Selecting a saved build starts at step 1, including when offline. The selected row shows opening progress and any error.
 - **Overlay.** Reuse a single `overlay` window. Show the guide title, step position and total, villager count or range and age when available, and ordered action text with its follow-ups. Preserve distinct groups with the same villager label and omit absent optional fields. Disable **Back** on the first step and **Next** on the last. Disable both for a one-step guide. [Build model](src/domain/build.types.ts#L1) · [Native window](src-tauri/src/lib.rs#L16)
-- **Session.** Keep one guide and its step in app memory. Closing and reopening the overlay resumes the same step. Quitting and relaunching Floaty clears the active guide and returns to the import screen.
-- **Recovery.** Invalid input, a missing guide, network failure, or unrecognized content produces an actionable error and allows retry. A failed import preserves the previous guide and step. If the guide imports successfully and the window fails to open, keep the guide and offer **Reopen overlay** without downloading it again.
+- **Session.** Keep one active guide and its step in app memory. **Resume at step N** reopens the overlay at the current step. Selecting or importing a build starts a new session. The saved copy of the current guide offers **Restart at step 1**.
+- **Recovery.** Invalid input, a missing guide, network failure, or unrecognized content produces an actionable error and allows retry. A failed import preserves the previous guide and step. If the guide imports successfully and the window fails to open, keep the guide and offer **Resume at step N**. If a saved build loads and the window fails to open, offer **Retry overlay** on that row without replacing the session again.
+  - If a local save fails, report it in the launcher and let the player retry saving the current imported build. The current session remains playable and earlier saved copies remain intact. If the library cannot be read, show an error with a retry and keep URL import available.
 
-Global shortcuts, saved builds, additional sources, and exclusive fullscreen on other platforms are deferred. Revisit shortcuts after observing how often clicking the overlay disrupts play.
+Global shortcuts, additional sources, and exclusive fullscreen on other platforms are deferred. Revisit shortcuts after observing how often clicking the overlay disrupts play.
 
 ## Development checklist
 
@@ -80,6 +82,20 @@ Each item includes its completion check. Milestones 1 and 2 can proceed independ
   - The `/floaty/` preview loaded its local assets in WebKit from 320 to 1440 px. Chromium checks passed for keyboard navigation and 200% text sizing. The gameplay image comes from F15, with a separate mobile crop. The existing desktop frontend build passed.
 - [ ] **F19 · Publish the homepage.** Enable GitHub Pages for the static site. Open the project URL signed out, verify the page and assets load, and add the public homepage URL to the README.
 - [ ] **F20 · Enable the public download.** Publish the signed and notarized Apple Silicon `.dmg` to a public GitHub release. Download and install Floaty under default macOS security settings, and import one public guide. Replace the coming-soon status with the verified release link, then repeat the download path from the homepage signed out. Record the release tag, OS, and result here.
+
+### 6. Save and reopen builds locally
+
+This milestone builds on the launcher integration and can proceed alongside public distribution. Run F23 for the first package that includes saved builds.
+
+- [x] **F21 · Persist imported builds.** Save the normalized build after a valid import. Verify that a fresh process can read both supported guide formats, a re-import updates one entry, and failed imports or writes preserve the last saved copy. [Local library](src-tauri/src/saved_builds.rs#L1) · [Build model](src/domain/build.types.ts#L29)
+  - All 22 Rust tests and the locked Cargo check passed. The persistence tests covered a fresh read of both guide routes, complete build data, URL deduplication, concurrent saves, unreadable data, and preservation of the previous file after a failed write.
+  - In Tauri dev on macOS, listing, saving, and reading succeeded from the launcher. All three commands were denied from the overlay.
+- [x] **F22 · Open saved builds from the launcher.** Display the saved list, newest import first, above the import form. Verify keyboard access, empty and storage error states, and that selecting an entry makes no guide fetch and opens step 1. Check that **Resume at step N** resumes the active step and that saved-build errors appear on the selected row. [Launcher](src/App.tsx#L246) · [Session replacement](src-tauri/src/guide_session.rs#L189)
+  - All 39 Playwright WebKit tests and the frontend build passed. Launcher tests covered offline selection without a fetch, keyboard access, storage retries, and session progress. WebKit layout checks at 800×600, 400×600, and 320×600 verified keyboard focus and no horizontal overflow in light and dark appearance.
+  - After the layout update, all 40 Playwright WebKit tests and the frontend build passed. WebKit showed five complete saved rows with an active session at 800×600 and three at 320×600 in dark mode. The selected-row regression test covered progress, error visibility, keyboard retry, and preserving the session during overlay retry.
+- [x] **F23 · Packaged persistence smoke test.** Import one guide from each supported route in the packaged app, quit, block the app’s network access, and relaunch. Verify that both entries are listed and either opens with its saved steps. Switch builds with the overlay already open. Advance, close and reopen to resume, then quit and relaunch to verify that the next selection starts at step 1.
+  - Passed on macOS 27.2 (26B123, arm64) with a packaged Floaty 0.1.0 release build using an isolated data directory. A live URL fetch failed under the test process’s network restriction. Both saved guides opened from the launcher and matched all 25 step groups and 54 action and follow-up lines. Switching reused one overlay, close and reopen resumed step 2, and selecting a saved build after a second offline relaunch started at step 1.
+  - In the online pass, re-importing with a query and fragment moved one entry to the top. A failed import preserved the library. A forced disk write failure preserved the saved file byte for byte, and **Retry save** succeeded while the active overlay stayed on step 2. The separately built Apple Silicon DMG passed checksum verification, and its mounted app passed ad hoc signature verification.
 
 ## Risks and mitigations
 

@@ -9,6 +9,7 @@ mod aoe_companion;
 mod guide_session;
 #[cfg(target_os = "macos")]
 mod macos_overlay;
+mod saved_builds;
 
 const MAIN_LABEL: &str = "main";
 const OVERLAY_LABEL: &str = "overlay";
@@ -141,7 +142,10 @@ pub fn run() {
             aoe_companion::fetch_aoe_companion_guide,
             guide_session::get_guide_session,
             guide_session::replace_guide,
-            guide_session::move_guide_step
+            guide_session::move_guide_step,
+            saved_builds::list_saved_builds,
+            saved_builds::read_saved_build,
+            saved_builds::save_build
         ])
         .build(tauri::generate_context!())
         .expect("error while building tauri application")

@@ -68,7 +68,19 @@ struct FollowUpAction {
 }
 
 impl BuildOrder {
-    fn is_usable(&self) -> bool {
+    pub(crate) fn title(&self) -> &str {
+        &self.title
+    }
+
+    pub(crate) fn source_url(&self) -> Option<&str> {
+        self.source_url.as_deref()
+    }
+
+    pub(crate) fn step_count(&self) -> usize {
+        self.steps.len()
+    }
+
+    pub(crate) fn is_usable(&self) -> bool {
         !self.id.trim().is_empty()
             && !self.title.trim().is_empty()
             && !self.game.trim().is_empty()
