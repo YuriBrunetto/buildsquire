@@ -1,24 +1,53 @@
 # Floaty
 
-Floaty is a desktop overlay for following Age of Empires II build orders from AoE Companion, one step at a time.
+Floaty is a movable, always-on-top overlay for **Age of Empires II: Definitive Edition**. Import a build order from AoE Companion and follow it one step at a time during a match.
 
-## Homepage
+**Download coming soon for Apple Silicon Macs.** You can [run Floaty from source](#run-from-source) today.
 
-Preview the [homepage](docs/index.html) with `python3 -m http.server 4173 --directory docs`, then open [localhost:4173](http://localhost:4173). The static files in `docs/` can be published with GitHub Pages. The page shows **Download coming soon** for the Apple Silicon Mac build. Track the public release checks in the [distribution checklist](SPEC.md#5-prepare-public-distribution).
+![Floaty's build-order overlay beside the Town Center in an Age of Empires II practice match, clear of the game controls and minimap.](docs/assets/floaty-in-match.webp)
 
-## Recommended IDE Setup
+## Quick start
 
-- [VS Code](https://code.visualstudio.com/) + [Tauri](https://marketplace.visualstudio.com/items?itemName=tauri-apps.tauri-vscode) + [rust-analyzer](https://marketplace.visualstudio.com/items?itemName=rust-lang.rust-analyzer)
+1. Copy the URL of a public AoE Companion guide. Try the [Franks 19 pop scouts community guide](https://aoecompanion.com/b/zhqw0x6kjq8) or the [Drush → Archers essential guide](https://aoecompanion.com/build-guides/dark-age-rush-archers).
+2. Paste the URL into Floaty and select **Import and open overlay**. If the import form is hidden, select **Import build** first.
+3. Drag the overlay clear of the minimap and game controls. Use **Back** and **Next** to move through the build at your own pace.
 
-## Regression tests
+Floaty saves imported builds on your device. Choose a build under **Saved builds** to start at step 1, even offline. If you close the overlay during a session, use **Resume at step N** to reopen it at your current step.
 
-From the repository root, install the locked dependencies and the Playwright WebKit browser, then run the browser and Rust suites.
+The packaged app was tested in **Windowed** and **Full screen** modes in the native macOS edition of the game on Apple Silicon. [Gameplay verification](SPEC.md#4-verify-the-packaged-mvp)
+
+## Run from source
+
+On macOS, install Node.js 22.12 or later, pnpm, Rust, and the Xcode Command Line Tools. [Tauri prerequisites for macOS](https://v2.tauri.app/start/prerequisites/#macos)
+
+Run these commands from the repository root.
 
 ```sh
 pnpm install --frozen-lockfile
+pnpm tauri dev
+```
+
+## Regression tests
+
+After installing dependencies, run these commands from the repository root.
+
+```sh
 pnpm exec playwright install webkit
 pnpm test
 cargo test --locked --manifest-path src-tauri/Cargo.toml
 ```
 
-The browser suite starts Vite on `127.0.0.1:1421` and exercises the launcher, overlay, and AoE Companion parser with local fixtures and mocked Tauri calls. The Rust transport tests also use loopback sockets. Both suites run without access to live guides. Follow the [release checklist](SPEC.md#4-verify-the-packaged-mvp) for real Tauri IPC, packaged macOS, and gameplay checks.
+The browser tests use local fixtures and mocked Tauri calls. The Rust transport tests use loopback sockets. Both suites run without access to live guides.
+
+## Project links
+
+- [Development checklist](SPEC.md#development-checklist) and [public distribution status](SPEC.md#5-prepare-public-distribution)
+- [Contributor guide](AGENTS.md#working-on-floaty) and [development commands](AGENTS.md#development-and-verification)
+
+To preview the [project homepage](docs/index.html) locally, run the following from the repository root and then open [localhost:4173](http://localhost:4173).
+
+```sh
+python3 -m http.server 4173 --directory docs
+```
+
+Thanks to the build-order authors who share their guides on [AoE Companion](https://aoecompanion.com/).
