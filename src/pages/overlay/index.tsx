@@ -53,6 +53,8 @@ export default function OverlayPage() {
 
   async function move(direction: StepDirection) {
     if (!session || pending.current === session.generation) return;
+    const targetIndex = session.stepIndex + (direction === "next" ? 1 : -1);
+    if (targetIndex < 0 || targetIndex >= session.build.steps.length) return;
 
     const { generation } = session;
     pending.current = generation;
@@ -71,10 +73,10 @@ export default function OverlayPage() {
   }
 
   return (
-    <main className="fixed inset-0 flex flex-col gap-2 bg-zinc-100 p-3 text-zinc-950 dark:bg-zinc-900 dark:text-zinc-50">
+    <main className="overlay fixed inset-0 flex flex-col gap-2 p-3">
       <header className="flex shrink-0 items-center gap-2">
         <h1
-          className="m-0 min-w-0 flex-1 cursor-move truncate py-1 text-left text-sm font-medium text-zinc-600 select-none dark:text-zinc-300"
+          className="text-muted m-0 min-w-0 flex-1 cursor-move truncate py-1 text-left text-sm font-medium select-none"
           onMouseDown={(event) => {
             if (event.button === 0) {
               void getCurrentWindow().startDragging().catch(console.error);
@@ -87,7 +89,7 @@ export default function OverlayPage() {
         <button
           type="button"
           aria-label="Close overlay"
-          className="size-8 shrink-0 bg-transparent p-0 leading-none text-inherit shadow-none transition-none hover:border-transparent hover:bg-zinc-200 focus-visible:outline-2 dark:hover:bg-zinc-800"
+          className="control button button-icon shrink-0"
           onClick={() => {
             void getCurrentWindow().close().catch(console.error);
           }}
@@ -104,7 +106,7 @@ export default function OverlayPage() {
           onMove={move}
         />
       ) : (
-        <p role={loadError ? "alert" : "status"} className="m-0 text-sm">
+        <p role={loadError ? "alert" : "status"} className={`m-0 text-sm ${loadError ? "text-error" : "text-muted"}`}>
           {loadError
             ? "Could not load the guide. Reopen the overlay from the launcher to retry."
             : session === null ? "Import a guide from the Floaty launcher." : "Loading guide…"}
@@ -127,11 +129,24 @@ function GuideStep({
 }) {
   const { build, stepIndex, generation } = session;
   const step = build.steps[stepIndex];
+  const atFirstStep = stepIndex === 0;
+  const atLastStep = stepIndex === build.steps.length - 1;
   const { from, to } = step.villagers;
   const villagerCount = to === undefined ? `${from}+` : from === to ? `${from}` : `${from}–${to}`;
   const actionViewport = useRef<HTMLDivElement>(null);
   const actionList = useRef<HTMLOListElement>(null);
+  const backButton = useRef<HTMLButtonElement>(null);
+  const nextButton = useRef<HTMLButtonElement>(null);
   const [hasMoreActions, setHasMoreActions] = useState(false);
+
+  useLayoutEffect(() => {
+    // At a boundary, transfer focus only if it is still on the unavailable control.
+    if (atFirstStep && document.activeElement === backButton.current) {
+      (atLastStep ? actionViewport.current : nextButton.current)?.focus();
+    } else if (atLastStep && document.activeElement === nextButton.current) {
+      (atFirstStep ? actionViewport.current : backButton.current)?.focus();
+    }
+  }, [atFirstStep, atLastStep]);
 
   useLayoutEffect(() => {
     const viewport = actionViewport.current!;
@@ -156,7 +171,7 @@ function GuideStep({
 
   return (
     <>
-      <h2 className="m-0 shrink-0 text-sm font-medium text-zinc-600 dark:text-zinc-300">
+      <h2 className="text-muted m-0 shrink-0 text-sm font-medium">
         {villagerCount} villagers
         {step.age && <span className="capitalize"> · {step.age} Age</span>}
       </h2>
@@ -168,14 +183,14 @@ function GuideStep({
         aria-label="Step actions"
         aria-describedby={hasMoreActions ? "more-actions" : undefined}
         tabIndex={0}
-        className="min-h-0 flex-1 overflow-x-hidden overflow-y-auto overscroll-contain focus-visible:outline-2"
+        className="overlay-actions focus-ring min-h-0 flex-1 overflow-x-hidden overflow-y-auto overscroll-contain"
       >
         <ol ref={actionList} className="m-0 list-decimal space-y-3 pr-2 pl-5 text-base/6 wrap-anywhere">
           {step.actions.map((action) => (
             <li key={action.id}>
               <span className="font-semibold">{action.description}</span>
               {action.followUps?.map((followUp, index) => (
-                <p key={index} className="m-0 mt-1 text-sm/5 text-zinc-600 dark:text-zinc-300">
+                <p key={index} className="text-muted m-0 mt-1 text-sm/5">
                   Follow up: {followUp.description}
                 </p>
               ))}
@@ -184,27 +199,32 @@ function GuideStep({
         </ol>
       </div>
 
-      {failed && <p role="alert" className="m-0 text-sm">Could not change steps. Try again.</p>}
-      <nav aria-label="Build steps" className="grid shrink-0 grid-cols-2 gap-2 border-t border-zinc-300 pt-2 dark:border-zinc-700">
-        <div className="col-span-2 flex justify-between gap-2 text-xs text-zinc-600 dark:text-zinc-300">
+      {failed && <p role="alert" className="text-error m-0 text-sm">Could not change steps. Try again.</p>}
+      <nav aria-label="Build steps" className="border-rule grid shrink-0 grid-cols-2 gap-2 border-t pt-2">
+        <div className="progress-text col-span-2 flex justify-between gap-2">
           <span aria-live="polite" aria-atomic="true">
             Step {stepIndex + 1} of {build.steps.length}
             <span className="sr-only">, {villagerCount} villagers{step.age && `, ${step.age} Age`}</span>
           </span>
           {hasMoreActions && <span id="more-actions">Scroll for more</span>}
         </div>
+        {/* aria-disabled keeps keyboard focus during IPC and lets the boundary effect move it deliberately. */}
         <button
+          ref={backButton}
           type="button"
-          className="border-zinc-300 bg-transparent py-1.5 text-sm text-inherit shadow-none transition-none enabled:hover:border-zinc-400 enabled:hover:bg-zinc-200 focus-visible:outline-2 disabled:cursor-default disabled:opacity-50 dark:border-zinc-700 dark:enabled:hover:bg-zinc-800"
-          disabled={busy || stepIndex === 0}
+          className="control button"
+          aria-disabled={busy || atFirstStep}
+          tabIndex={atFirstStep ? -1 : undefined}
           onClick={() => onMove("back")}
         >
           Back
         </button>
         <button
+          ref={nextButton}
           type="button"
-          className="border-zinc-800 bg-zinc-800 py-1.5 text-sm font-semibold text-white shadow-none transition-none enabled:hover:border-zinc-700 enabled:hover:bg-zinc-700 focus-visible:outline-2 disabled:cursor-default disabled:opacity-50 dark:border-zinc-600 dark:bg-zinc-700 dark:enabled:hover:bg-zinc-600"
-          disabled={busy || stepIndex === build.steps.length - 1}
+          className="control button button-primary"
+          aria-disabled={busy || atLastStep}
+          tabIndex={atLastStep ? -1 : undefined}
           onClick={() => onMove("next")}
         >
           Next

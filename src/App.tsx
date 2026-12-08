@@ -124,6 +124,7 @@ function App() {
           <label htmlFor="guide-url">AoE Companion guide URL</label>
           <div className="launcher-form-row">
             <input
+              className="control"
               ref={urlInput}
               id="guide-url"
               type="url"
@@ -140,15 +141,15 @@ function App() {
                 setFormError("");
               }}
             />
-            <button className="launcher-primary" type="submit" disabled={busy}>
+            <button className="control button button-primary launcher-primary" type="submit" disabled={busy}>
               {importLabel}
             </button>
           </div>
-          <p id="guide-help" className="launcher-help">
+          <p id="guide-help" className="launcher-message text-muted">
             {session ? "Importing a new guide replaces this session and starts at step 1."
               : "Paste a link to a public community or essential guide."}
           </p>
-          {formError && <p id="guide-error" className="launcher-error" role="alert">{formError}</p>}
+          {formError && <p id="guide-error" className="launcher-message text-error" role="alert">{formError}</p>}
         </form>
 
         {session && (
@@ -157,10 +158,10 @@ function App() {
             <div className="launcher-session-row">
               <div className="launcher-guide">
                 <h3>{session.build.title}</h3>
-                <p>Step {session.stepIndex + 1} of {session.build.steps.length}</p>
+                <p className="progress-text">Step {session.stepIndex + 1} of {session.build.steps.length}</p>
               </div>
               <button
-                className="launcher-secondary"
+                className="control button launcher-secondary"
                 type="button"
                 disabled={busy}
                 onClick={() => void showGuide()}
@@ -168,7 +169,7 @@ function App() {
                 {activity === "reopening" ? "Opening overlay…" : "Reopen overlay"}
               </button>
             </div>
-            {overlayError && <p className="launcher-error" role="alert">{overlayError}</p>}
+            {overlayError && <p className="launcher-message text-error" role="alert">{overlayError}</p>}
           </section>
         )}
 
