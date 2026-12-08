@@ -1,4 +1,4 @@
-use tauri::{AppHandle, WebviewWindow};
+use tauri::{AppHandle, CloseRequestApi, WebviewWindow};
 use tauri_nspanel::panel::{NSWindowCollectionBehavior as Behavior, NSWindowStyleMask};
 use tauri_nspanel::{ManagerExt, PanelLevel, WebviewWindowExt, tauri_panel};
 
@@ -39,9 +39,22 @@ pub(super) fn show(window: &WebviewWindow) -> Result<(), String> {
     Ok(())
 }
 
+pub(super) fn hide_on_close(app: &AppHandle, api: &CloseRequestApi) {
+    if let Ok(panel) = app.get_webview_panel(OVERLAY_LABEL) {
+        // Keep the native class intact while AppKit can still observe the panel.
+        api.prevent_close();
+        panel.hide();
+    }
+}
+
+pub(super) fn is_hidden(app: &AppHandle) -> bool {
+    app.get_webview_panel(OVERLAY_LABEL)
+        .is_ok_and(|panel| !panel.is_visible())
+}
+
 pub(super) fn restore(app: &AppHandle) {
     if let Ok(panel) = app.get_webview_panel(OVERLAY_LABEL) {
-        // Restore Tao's window class before its close and exit handlers release the window.
+        // Restore Tao's window class before the runtime releases it on exit.
         panel.to_window();
     }
 }

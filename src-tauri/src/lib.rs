@@ -121,18 +121,19 @@ pub fn run() {
         .manage(OverlayPosition::default())
         .manage(guide_session::GuideSession::default())
         .on_window_event(|window, event| {
-            if window.label() != OVERLAY_LABEL
-                || !matches!(event, WindowEvent::CloseRequested { .. })
-            {
+            if window.label() != OVERLAY_LABEL {
                 return;
             }
+            let WindowEvent::CloseRequested { api: _api, .. } = event else {
+                return;
+            };
             if let Ok(position) = window.outer_position()
                 && let Ok(mut saved) = window.state::<OverlayPosition>().0.lock()
             {
                 *saved = Some(position);
             }
             #[cfg(target_os = "macos")]
-            macos_overlay::restore(window.app_handle());
+            macos_overlay::hide_on_close(window.app_handle(), _api);
         })
         .invoke_handler(tauri::generate_handler![
             another_greet,
@@ -146,8 +147,17 @@ pub fn run() {
         .expect("error while building tauri application")
         .run(|_app, _event| {
             #[cfg(target_os = "macos")]
-            if matches!(_event, tauri::RunEvent::Exit) {
-                macos_overlay::restore(_app);
+            match _event {
+                tauri::RunEvent::WindowEvent {
+                    label,
+                    event: WindowEvent::Destroyed,
+                    ..
+                } if label == MAIN_LABEL && macos_overlay::is_hidden(_app) => {
+                    // A retained hidden panel would otherwise keep the window loop alive.
+                    _app.exit(0);
+                }
+                tauri::RunEvent::Exit => macos_overlay::restore(_app),
+                _ => {}
             }
         });
 }
