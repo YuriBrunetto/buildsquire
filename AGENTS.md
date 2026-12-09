@@ -2,6 +2,14 @@
 
 BuildSquire is a Tauri desktop companion for following Age of Empires II build orders in an overlay. [SPEC.md](SPEC.md) defines the MVP and tracks its development checklist.
 
+## Required ASD-STE100 review
+
+1. Read the [asd-ste100 skill](.agents/skills/asd-ste100/SKILL.md) at the start of each chat that uses this repository. Apply it throughout the chat, including when the user does not name the skill.
+2. Review every incoming prompt with the skill before you act. Use the review to clarify the request internally. Preserve its intent, requirements, limits, and degree of certainty.
+3. Review every prompt you write and every response before you send it. This includes prompts for subagents, progress updates, and final answers. Use the mode that the skill specifies for each type of text.
+
+Apply the ASD-STE100 rules to English prose. Use the same clarity principles in other languages and keep the requested language and format. Preserve code, commands, paths, identifiers, and text that must retain its exact wording. Apply the skill's scope limits when the text depends on voice or nuance.
+
 ## Work from the checklist
 
 1. Read the relevant scope and acceptance criteria in [SPEC.md](SPEC.md#development-checklist). For roadmap work, start with the first open task whose dependencies are met. Follow the user's priority when they name a task.
