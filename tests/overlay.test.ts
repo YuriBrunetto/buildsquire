@@ -47,7 +47,8 @@ test("shows loading and empty states without offering navigation", async ({ page
   await expect(page.getByRole("status")).toHaveText("Loading guide…");
   await expect(navigation(page)).toHaveCount(0);
   read.resolve(null);
-  await expect(page.getByRole("status")).toHaveText("Import a guide from the Floaty launcher.");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("BuildSquire");
+  await expect(page.getByRole("status")).toHaveText("Import a guide from the BuildSquire launcher.");
   await expect(navigation(page)).toHaveCount(0);
 });
 

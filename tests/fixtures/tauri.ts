@@ -14,7 +14,7 @@ async function mockTauri(page: Page, commands: Record<string, Command>) {
   const calls: Call[] = [];
   const unexpected: string[] = [];
 
-  await page.exposeFunction("floatyTestInvoke", (id: string, command: string, payload: Record<string, unknown> = {}) => {
+  await page.exposeFunction("buildSquireTestInvoke", (id: string, command: string, payload: Record<string, unknown> = {}) => {
     calls.push({ id, command, payload, settled: false });
     if (!Object.prototype.hasOwnProperty.call(commands, command)) {
       unexpected.push(command);
@@ -22,7 +22,7 @@ async function mockTauri(page: Page, commands: Record<string, Command>) {
     }
     return commands[command](payload);
   });
-  await page.exposeFunction("floatyTestSettled", (id: string) => {
+  await page.exposeFunction("buildSquireTestSettled", (id: string) => {
     const call = calls.find((entry) => entry.id === id);
     if (call) call.settled = true;
   });
@@ -42,7 +42,7 @@ async function mockTauri(page: Page, commands: Record<string, Command>) {
     unexpected,
     callsFor: (command: string) => calls.filter((call) => call.command === command),
     emit: (event: "guide-replaced" | "guide-progress", snapshot: GuideSession) =>
-      page.evaluate(([name, payload]) => window.floatyTestEmit(name, payload), [event, snapshot] as const),
+      page.evaluate(([name, payload]) => window.buildSquireTestEmit(name, payload), [event, snapshot] as const),
   };
 }
 

@@ -1,18 +1,18 @@
-# Floaty
+# BuildSquire
 
-Floaty is a movable, always-on-top overlay for **Age of Empires II: Definitive Edition**. Import a build order from AoE Companion and follow it one step at a time during a match.
+BuildSquire is a movable, always-on-top overlay for **Age of Empires II: Definitive Edition**. Import a build order from AoE Companion and follow it one step at a time during a match.
 
-**Download coming soon for Apple Silicon Macs.** You can [run Floaty from source](#run-from-source) today.
+**Download coming soon for Apple Silicon Macs.** You can [run BuildSquire from source](#run-from-source) today.
 
-![Floaty's build-order overlay beside the Town Center in an Age of Empires II practice match, clear of the game controls and minimap.](docs/assets/floaty-in-match.webp)
+![BuildSquire's build-order overlay beside the Town Center in an Age of Empires II practice match, clear of the game controls and minimap.](docs/assets/buildsquire-in-match.webp)
 
 ## Quick start
 
 1. Copy the URL of a public AoE Companion guide. Try the [Franks 19 pop scouts community guide](https://aoecompanion.com/b/zhqw0x6kjq8) or the [Drush → Archers essential guide](https://aoecompanion.com/build-guides/dark-age-rush-archers).
-2. Paste the URL into Floaty and select **Import and open overlay**. If the import form is hidden, select **Import build** first.
+2. Paste the URL into BuildSquire and select **Import and open overlay**. If the import form is hidden, select **Import build** first.
 3. Drag the overlay clear of the minimap and game controls. Use **Back** and **Next** to move through the build at your own pace.
 
-Floaty saves imported builds on your device. Choose a build under **Saved builds** to start at step 1, even offline. If you close the overlay during a session, use **Resume at step N** to reopen it at your current step.
+BuildSquire saves imported builds on your device. Choose a build under **Saved builds** to start at step 1, even offline. If you close the overlay during a session, use **Resume at step N** to reopen it at your current step.
 
 The packaged app was tested in **Windowed** and **Full screen** modes in the native macOS edition of the game on Apple Silicon. [Gameplay verification](SPEC.md#4-verify-the-packaged-mvp)
 
@@ -42,7 +42,7 @@ The browser tests use local fixtures and mocked Tauri calls. The Rust transport 
 ## Project links
 
 - [Development checklist](SPEC.md#development-checklist) and [public distribution status](SPEC.md#5-prepare-public-distribution)
-- [Contributor guide](AGENTS.md#working-on-floaty) and [development commands](AGENTS.md#development-and-verification)
+- [Contributor guide](AGENTS.md#working-on-buildsquire) and [development commands](AGENTS.md#development-and-verification)
 
 To preview the [project homepage](docs/index.html) locally, run the following from the repository root and then open [localhost:4173](http://localhost:4173).
 

@@ -14,6 +14,7 @@ const LIBRARY_FILE: &str = "saved-builds.json";
 const LOCK_FILE: &str = "saved-builds.lock";
 const PENDING_FILE: &str = "saved-builds.pending";
 const LIBRARY_VERSION: u32 = 1;
+const LEGACY_BUNDLE_IDENTIFIER: &str = "com.yuribrunetto.floaty";
 
 #[derive(Serialize, Deserialize)]
 struct SavedBuild {
@@ -55,10 +56,14 @@ impl SavedBuilds {
             Err(error) => return Err(format!("Could not read saved builds: {error}")),
         };
 
-        let saved: Self = serde_json::from_slice(&bytes)
+        Self::decode(&bytes)
+    }
+
+    fn decode(bytes: &[u8]) -> Result<Self, String> {
+        let saved: Self = serde_json::from_slice(bytes)
             .map_err(|error| format!("Could not read saved builds: {error}"))?;
         if saved.version != LIBRARY_VERSION {
-            return Err("This version of Floaty cannot read the saved builds file.".into());
+            return Err("This version of BuildSquire cannot read the saved builds file.".into());
         }
         let mut keys = HashSet::with_capacity(saved.builds.len());
         if saved.builds.iter().any(|entry| {
@@ -95,43 +100,67 @@ impl SavedBuilds {
             .ok_or("Only a valid imported AoE Companion build can be saved.")?;
         let save_error = |error| format!("Could not save the build locally: {error}");
 
-        fs::create_dir_all(directory).map_err(save_error)?;
-        // Lock a separate file so replacing the library leaves the lock held.
-        let lock = File::options()
-            .write(true)
-            .create(true)
-            .truncate(false)
-            .open(directory.join(LOCK_FILE))
-            .map_err(save_error)?;
-        lock.lock().map_err(save_error)?;
+        let _lock = lock_library(directory).map_err(save_error)?;
 
         let mut saved = Self::load(directory)?;
         saved.builds.retain(|entry| entry.key != key);
         saved.builds.insert(0, SavedBuild { key, build });
-        saved.replace_file(directory).map_err(save_error)?;
+        let bytes = serde_json::to_vec(&saved).map_err(|error| save_error(error.into()))?;
+        replace_library(directory, &bytes).map_err(save_error)?;
         Ok(saved.summaries())
     }
+}
 
-    fn replace_file(&self, directory: &Path) -> io::Result<()> {
-        let bytes = serde_json::to_vec(self)?;
-        let pending_path = directory.join(PENDING_FILE);
-        // A previous process may have exited before renaming its pending file.
-        match fs::remove_file(&pending_path) {
-            Ok(()) => {}
-            Err(error) if error.kind() == io::ErrorKind::NotFound => {}
-            Err(error) => return Err(error),
-        }
+fn lock_library(directory: &Path) -> io::Result<File> {
+    fs::create_dir_all(directory)?;
+    // Lock a separate file so replacing the library leaves the lock held.
+    let lock = File::options()
+        .write(true)
+        .create(true)
+        .truncate(false)
+        .open(directory.join(LOCK_FILE))?;
+    lock.lock()?;
+    Ok(lock)
+}
 
-        let mut pending = File::create_new(&pending_path)?;
-        let written = pending.write_all(&bytes).and_then(|()| pending.sync_all());
-        drop(pending);
-        let committed =
-            written.and_then(|()| fs::rename(&pending_path, directory.join(LIBRARY_FILE)));
-        if committed.is_err() {
-            let _ = fs::remove_file(&pending_path);
-        }
-        committed
+fn replace_library(directory: &Path, bytes: &[u8]) -> io::Result<()> {
+    let pending_path = directory.join(PENDING_FILE);
+    // A previous process may have exited before renaming its pending file.
+    match fs::remove_file(&pending_path) {
+        Ok(()) => {}
+        Err(error) if error.kind() == io::ErrorKind::NotFound => {}
+        Err(error) => return Err(error),
     }
+
+    let mut pending = File::create_new(&pending_path)?;
+    let written = pending.write_all(bytes).and_then(|()| pending.sync_all());
+    drop(pending);
+    let committed = written.and_then(|()| fs::rename(&pending_path, directory.join(LIBRARY_FILE)));
+    if committed.is_err() {
+        let _ = fs::remove_file(&pending_path);
+    }
+    committed
+}
+
+fn migrate_saved_builds(directory: &Path, legacy_directory: &Path) -> Result<(), String> {
+    let migration_error = |error| format!("Could not migrate saved builds: {error}");
+    let destination = directory.join(LIBRARY_FILE);
+    if destination.try_exists().map_err(migration_error)? {
+        return Ok(());
+    }
+
+    let bytes = match fs::read(legacy_directory.join(LIBRARY_FILE)) {
+        Ok(bytes) => bytes,
+        Err(error) if error.kind() == io::ErrorKind::NotFound => return Ok(()),
+        Err(error) => return Err(migration_error(error)),
+    };
+
+    let _lock = lock_library(directory).map_err(migration_error)?;
+    if !destination.try_exists().map_err(migration_error)? {
+        SavedBuilds::decode(&bytes)?;
+        replace_library(directory, &bytes).map_err(migration_error)?;
+    }
+    Ok(())
 }
 
 async fn with_library<T: Send + 'static>(
@@ -139,15 +168,25 @@ async fn with_library<T: Send + 'static>(
     operation: impl FnOnce(&Path) -> Result<T, String> + Send + 'static,
 ) -> Result<T, String> {
     if webview.label() != MAIN_LABEL {
-        return Err("Only the Floaty launcher can access saved builds.".into());
+        return Err("Only the BuildSquire launcher can access saved builds.".into());
     }
     let directory = webview
         .path()
         .app_local_data_dir()
         .map_err(|error| format!("Could not locate the data folder: {error}"))?;
-    tauri::async_runtime::spawn_blocking(move || operation(&directory))
-        .await
-        .map_err(|error| format!("Could not access saved builds: {error}"))?
+    let app_identifier = &webview.app_handle().config().identifier;
+    let legacy_directory = directory
+        .parent()
+        .filter(|_| directory.ends_with(app_identifier))
+        .map(|parent| parent.join(LEGACY_BUNDLE_IDENTIFIER));
+    tauri::async_runtime::spawn_blocking(move || {
+        if let Some(legacy_directory) = legacy_directory {
+            migrate_saved_builds(&directory, &legacy_directory)?;
+        }
+        operation(&directory)
+    })
+    .await
+    .map_err(|error| format!("Could not access saved builds: {error}"))?
 }
 
 #[tauri::command]
@@ -205,7 +244,7 @@ mod tests {
                 .unwrap()
                 .as_nanos();
             let path = std::env::temp_dir().join(format!(
-                "floaty-saved-builds-{}-{timestamp}-{}",
+                "buildsquire-saved-builds-{}-{timestamp}-{}",
                 std::process::id(),
                 NEXT_ID.fetch_add(1, Ordering::Relaxed)
             ));
@@ -255,6 +294,50 @@ mod tests {
 
     const COMMUNITY_URL: &str = "https://aoecompanion.com/b/scouts";
     const ESSENTIAL_URL: &str = "https://aoecompanion.com/build-guides/scouts";
+
+    #[test]
+    fn migrates_the_previous_library_once_and_keeps_the_original() {
+        let directory = TestDirectory::new();
+        let legacy = directory.0.join(LEGACY_BUNDLE_IDENTIFIER);
+        let current = directory.0.join("com.yuribrunetto.buildsquire");
+        migrate_saved_builds(&current, &legacy).unwrap();
+        assert!(!current.exists());
+
+        save(&legacy, &guide(COMMUNITY_URL, "Previous scouts"));
+        let original = fs::read(legacy.join(LIBRARY_FILE)).unwrap();
+        migrate_saved_builds(&current, &legacy).unwrap();
+        assert_eq!(fs::read(current.join(LIBRARY_FILE)).unwrap(), original);
+        assert_eq!(
+            SavedBuilds::load(&current).unwrap().summaries()[0].title,
+            "Previous scouts"
+        );
+
+        save(&current, &guide(COMMUNITY_URL, "Updated scouts"));
+        migrate_saved_builds(&current, &legacy).unwrap();
+        assert_eq!(
+            SavedBuilds::load(&current).unwrap().summaries()[0].title,
+            "Updated scouts"
+        );
+        assert_eq!(fs::read(legacy.join(LIBRARY_FILE)).unwrap(), original);
+    }
+
+    #[test]
+    fn retries_migration_after_a_failed_write() {
+        let directory = TestDirectory::new();
+        let legacy = directory.0.join(LEGACY_BUNDLE_IDENTIFIER);
+        let current = directory.0.join("com.yuribrunetto.buildsquire");
+        save(&legacy, &guide(COMMUNITY_URL, "Previous scouts"));
+        let original = fs::read(legacy.join(LIBRARY_FILE)).unwrap();
+        let blocked = current.join(PENDING_FILE);
+        fs::create_dir_all(&blocked).unwrap();
+
+        assert!(migrate_saved_builds(&current, &legacy).is_err());
+        assert!(!current.join(LIBRARY_FILE).exists());
+        fs::remove_dir(&blocked).unwrap();
+        migrate_saved_builds(&current, &legacy).unwrap();
+        assert_eq!(fs::read(current.join(LIBRARY_FILE)).unwrap(), original);
+        assert_eq!(fs::read(legacy.join(LIBRARY_FILE)).unwrap(), original);
+    }
 
     #[test]
     fn missing_library_lists_no_builds_and_leaves_the_directory_untouched() {

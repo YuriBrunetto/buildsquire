@@ -31,7 +31,7 @@ fn show_overlay(overlay: &WebviewWindow) -> Result<(), String> {
 // Learn more about Tauri commands at https://tauri.app/develop/calling-rust/
 #[tauri::command]
 fn another_greet(name: &str) -> String {
-    format!("Build Order Companion is ready, {}!", name)
+    format!("BuildSquire is ready, {}!", name)
 }
 
 #[tauri::command]
@@ -41,7 +41,7 @@ async fn open_overlay(
     session: State<'_, guide_session::GuideSession>,
 ) -> Result<(), String> {
     if webview.label() != MAIN_LABEL {
-        return Err("Only the Floaty launcher can open the overlay.".into());
+        return Err("Only the BuildSquire launcher can open the overlay.".into());
     }
     if !session.has_guide()? {
         return Err("Import a guide before opening the overlay.".into());
@@ -88,6 +88,7 @@ fn open_overlay_window(app: &AppHandle) -> Result<(), String> {
     let show_after_creation = cfg!(target_os = "macos") || position.is_some();
 
     let overlay = WebviewWindowBuilder::new(app, OVERLAY_LABEL, WebviewUrl::App("/overlay".into()))
+        .title("BuildSquire Overlay")
         .inner_size(300.0, 320.0)
         .decorations(false)
         .transparent(true)

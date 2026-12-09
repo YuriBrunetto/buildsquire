@@ -83,7 +83,7 @@ pub(crate) async fn fetch_aoe_companion_guide(
     url: String,
 ) -> Result<GuideResponse, String> {
     if webview.label() != "main" {
-        return Err("Only the Floaty launcher can fetch a guide.".into());
+        return Err("Only the BuildSquire launcher can fetch a guide.".into());
     }
 
     let url = parse_guide_url(&url)?;

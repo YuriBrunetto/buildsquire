@@ -37,6 +37,8 @@ async function expectSavedOrder(page: Page, titles: string[]) {
 test("starts empty and focuses blank input without attempting an import", async ({ page, tauri }) => {
   const launcher = await tauri(page, { get_guide_session: () => null, list_saved_builds: () => [] });
   await page.goto("/");
+  await expect(page).toHaveTitle("BuildSquire");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("BuildSquire");
   await expect.poll(() => launcher.callsFor("get_guide_session").some((call) => call.settled)).toBe(true);
   await expect(currentSession(page)).toHaveCount(0);
   await expect(savedBuilds(page)).toContainText("Imported builds appear here and are available offline.");

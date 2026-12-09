@@ -83,7 +83,7 @@ export default function OverlayPage() {
             }
           }}
         >
-          {session?.build.title ?? "Floaty"}
+          {session?.build.title ?? "BuildSquire"}
         </h1>
 
         <button
@@ -109,7 +109,7 @@ export default function OverlayPage() {
         <p role={loadError ? "alert" : "status"} className={`m-0 text-sm ${loadError ? "text-error" : "text-muted"}`}>
           {loadError
             ? "Could not load the guide. Reopen the overlay from the launcher to retry."
-            : session === null ? "Import a guide from the Floaty launcher." : "Loading guide…"}
+            : session === null ? "Import a guide from the BuildSquire launcher." : "Loading guide…"}
         </p>
       )}
     </main>

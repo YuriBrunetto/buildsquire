@@ -5,7 +5,7 @@ use tauri_nspanel::{ManagerExt, PanelLevel, WebviewWindowExt, tauri_panel};
 use crate::OVERLAY_LABEL;
 
 tauri_panel! {
-    panel!(FloatyOverlayPanel {
+    panel!(BuildSquireOverlayPanel {
         config: {
             can_become_key_window: true,
             can_become_main_window: false,
@@ -19,7 +19,7 @@ pub(super) fn show(window: &WebviewWindow) -> Result<(), String> {
         Ok(panel) => panel,
         Err(_) => {
             let panel = window
-                .to_panel::<FloatyOverlayPanel<_>>()
+                .to_panel::<BuildSquireOverlayPanel<_>>()
                 .map_err(|error| error.to_string())?;
             if let Err(error) = panel.add_style_mask(NSWindowStyleMask::NonactivatingPanel) {
                 panel.to_window();

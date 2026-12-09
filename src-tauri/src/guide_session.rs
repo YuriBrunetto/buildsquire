@@ -193,7 +193,7 @@ pub(crate) fn replace_guide(
     build: BuildOrder,
 ) -> Result<GuideSnapshot, String> {
     if webview.label() != MAIN_LABEL {
-        return Err("Only the Floaty launcher can replace a guide.".into());
+        return Err("Only the BuildSquire launcher can replace a guide.".into());
     }
 
     let snapshot = state.replace(build)?;
@@ -216,7 +216,7 @@ pub(crate) fn move_guide_step(
     direction: StepDirection,
 ) -> Result<Option<GuideSnapshot>, String> {
     if webview.label() != OVERLAY_LABEL {
-        return Err("Only the Floaty overlay can change guide steps.".into());
+        return Err("Only the BuildSquire overlay can change guide steps.".into());
     }
     let snapshot = state.move_step(generation, direction)?;
     if let Some(current) = &snapshot

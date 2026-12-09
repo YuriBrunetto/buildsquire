@@ -6,11 +6,11 @@
 
 web
 
-Floaty ships as a Tauri desktop app with a web interface. The launcher and the in-match overlay run in separate desktop windows.
+BuildSquire ships as a Tauri desktop app with a web interface. The launcher and the in-match overlay run in separate desktop windows.
 
 ## Users
 
-Floaty prioritizes Age of Empires II players who are learning a build order. They need to see what to do next while continuing to play.
+BuildSquire prioritizes Age of Empires II players who are learning a build order. They need to see what to do next while continuing to play.
 
 ## Product Purpose
 
@@ -18,7 +18,7 @@ Help players follow a build order during a match. A player should be able to gla
 
 ## Positioning
 
-Floaty turns a public AoE Companion guide into a movable, always-on-top overlay. The player imports the guide in the launcher and follows it one step at a time beside the game.
+BuildSquire turns a public AoE Companion guide into a movable, always-on-top overlay. The player imports the guide in the launcher and follows it one step at a time beside the game.
 
 ## Operating Context
 
@@ -29,7 +29,7 @@ Floaty turns a public AoE Companion guide into a movable, always-on-top overlay.
 ## Capabilities and Constraints
 
 - The MVP imports public AoE Companion community and essential guides. The overlay shows one step at a time with its ordered actions and follow-ups, step position, villager count or range, and age when available.
-- One guide and its progress live in memory. Reopening the overlay resumes the same step. Importing a replacement starts at step 1. Quitting Floaty clears the session.
+- One guide and its progress live in memory. Reopening the overlay resumes the same step. Importing a replacement starts at step 1. Quitting BuildSquire clears the session.
 - A failed import preserves the active guide and its progress. If the overlay fails to open after a successful import, the launcher offers **Reopen overlay** without fetching the guide again.
 - Global shortcuts, saved builds, additional guide sources, and exclusive fullscreen on other platforms are deferred. [MVP behavior](SPEC.md#mvp-behavior)
 

@@ -1,6 +1,6 @@
-# Working on Floaty
+# Working on BuildSquire
 
-Floaty is a Tauri desktop companion for following Age of Empires II build orders in an overlay. [SPEC.md](SPEC.md) defines the MVP and tracks its development checklist.
+BuildSquire is a Tauri desktop companion for following Age of Empires II build orders in an overlay. [SPEC.md](SPEC.md) defines the MVP and tracks its development checklist.
 
 ## Work from the checklist
 

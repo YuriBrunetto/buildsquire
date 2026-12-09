@@ -199,7 +199,7 @@ function App() {
       <div className="launcher-content">
         <header className="launcher-brand">
           <span className="launcher-mark" aria-hidden="true" />
-          <h1>Floaty</h1>
+          <h1>BuildSquire</h1>
         </header>
 
         {!hasSaved && (

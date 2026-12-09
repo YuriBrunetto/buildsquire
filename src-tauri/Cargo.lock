@@ -311,6 +311,20 @@ dependencies = [
 ]
 
 [[package]]
+name = "buildsquire"
+version = "0.1.0"
+dependencies = [
+ "objc2",
+ "reqwest",
+ "serde",
+ "serde_json",
+ "tauri",
+ "tauri-build",
+ "tauri-nspanel",
+ "tauri-plugin-opener",
+]
+
+[[package]]
 name = "bumpalo"
 version = "3.20.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -946,20 +960,6 @@ dependencies = [
  "crc32fast",
  "miniz_oxide 0.9.1",
  "zlib-rs",
-]
-
-[[package]]
-name = "floaty"
-version = "0.1.0"
-dependencies = [
- "objc2",
- "reqwest",
- "serde",
- "serde_json",
- "tauri",
- "tauri-build",
- "tauri-nspanel",
- "tauri-plugin-opener",
 ]
 
 [[package]]
