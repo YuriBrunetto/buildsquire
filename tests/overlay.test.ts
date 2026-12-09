@@ -40,6 +40,30 @@ const practice: BuildOrder = {
   ],
 };
 
+test("keeps both windows dark when the system appearance changes", async ({ page, context, tauri }) => {
+  const overlay = await context.newPage();
+  await tauri(page, { get_guide_session: () => null, list_saved_builds: () => [] });
+  await tauri(overlay, { get_guide_session: () => guideSession(practice) });
+  await Promise.all([page.emulateMedia({ colorScheme: "light" }), overlay.emulateMedia({ colorScheme: "light" })]);
+  await page.goto("/");
+  await overlay.goto("/overlay");
+  await expect(navigation(overlay)).toContainText("Step 1 of 3");
+
+  async function expectDarkWindows() {
+    await expect(page.locator("html")).toHaveCSS("color-scheme", "dark");
+    await expect(page.locator("html")).toHaveCSS("background-color", "rgb(25, 25, 25)");
+    await expect(page.getByRole("button", { name: "Import and open overlay" })).toHaveCSS("background-color", "rgb(222, 222, 222)");
+    await expect(overlay.locator("html")).toHaveCSS("color-scheme", "dark");
+    await expect(overlay.getByRole("main")).toHaveCSS("background-color", "rgb(36, 36, 36)");
+    await expect(actions(overlay)).toHaveCSS("color", "rgb(244, 244, 244)");
+    await expect(nextButton(overlay)).toHaveCSS("background-color", "rgb(222, 222, 222)");
+  }
+
+  await expectDarkWindows();
+  await Promise.all([page.emulateMedia({ colorScheme: "dark" }), overlay.emulateMedia({ colorScheme: "dark" })]);
+  await expectDarkWindows();
+});
+
 test("shows loading and empty states without offering navigation", async ({ page, tauri }) => {
   const read = deferred<null>();
   await tauri(page, { get_guide_session: () => read.promise });
@@ -168,8 +192,13 @@ test("keeps navigation visible at overlay size and resets the scroll position af
     move_guide_step: ({ direction }) => guideSession(longGuide, direction === "next" ? 1 : 0, 1, ++revision),
   });
   await page.goto("/overlay");
-  await expect(page.getByText("Scroll for more")).toBeVisible();
-  await expect(nextButton(page)).toBeInViewport({ ratio: 1 });
+  for (const height of [320, 260]) {
+    await page.setViewportSize({ width: 300, height });
+    await expect(page.getByText("Scroll for more")).toBeVisible();
+    await expect(page.getByText("Task 1. Send villagers to the next resource and prepare another group.")).toHaveCSS("font-size", "16px");
+    expect(await actions(page).evaluate((viewport) => viewport.scrollWidth > viewport.clientWidth)).toBe(false);
+    await expect(nextButton(page)).toBeInViewport({ ratio: 1 });
+  }
   await actions(page).evaluate((viewport) => { viewport.scrollTop = viewport.scrollHeight; });
   await expect(page.getByText("Scroll for more")).toHaveCount(0);
   await expect(nextButton(page)).toBeInViewport({ ratio: 1 });

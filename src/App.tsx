@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
 import { getGuideSession, listenForGuideProgress, openOverlay, replaceGuide, type GuideSession } from "./domain/guide-session";
+import buildsquireMark from "../docs/assets/buildsquire.svg";
 import { listSavedBuilds, readSavedBuild, saveBuild, type SavedBuild } from "./domain/saved-builds";
 import { fetchAoeCompanionGuide } from "./importers/fetch-aoe-companion-guide";
 
@@ -198,7 +199,7 @@ function App() {
     <main className="launcher">
       <div className="launcher-content">
         <header className="launcher-brand">
-          <span className="launcher-mark" aria-hidden="true" />
+          <img className="launcher-mark" src={buildsquireMark} alt="" width={32} height={32} />
           <h1>BuildSquire</h1>
         </header>
 
