@@ -84,6 +84,7 @@ Each item includes its completion check. Milestones 1 and 2 can proceed independ
   - The renamed homepage passed local `/buildsquire/` checks in WebKit at 320 and 1440 px. The wordmark, favicon, fonts, and responsive match capture loaded, and Chromium verified the keyboard skip link.
 - [ ] **F19 · Publish the homepage.** Enable GitHub Pages for the static site. Open the project URL signed out, verify the page and assets load, and add the public homepage URL to the README.
 - [ ] **F20 · Enable the public download.** Publish the signed and notarized Apple Silicon `.dmg` to a public GitHub release. Download and install BuildSquire under default macOS security settings, and import one public guide. Replace the coming-soon status with the verified release link, then repeat the download path from the homepage signed out. Record the release tag, OS, and result here.
+  - On December 9, 2026, rebuilt 0.1.0 from `9e80f97` on macOS 27.2 (26B123, arm64). All 40 Playwright and 24 Rust tests, the frontend build, and the locked Cargo check passed. The local DMG passed integrity verification, and the mounted arm64 app matched the bundle ID and version and passed strict ad hoc signature verification. Public distribution still requires a Developer ID Application signing identity, notarization credentials, and a public release repository. The GitHub source repository is private.
 
 ### 6. Save and reopen builds locally
 
