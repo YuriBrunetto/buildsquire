@@ -42,7 +42,7 @@ The browser tests use local fixtures and mocked Tauri calls. The Rust transport 
 ## Project links
 
 - [Development checklist](SPEC.md#development-checklist) and [public distribution status](SPEC.md#5-prepare-public-distribution)
-- [Contributor guide](AGENTS.md#working-on-buildsquire) and [development commands](AGENTS.md#development-and-verification)
+- [Contributor guide](CONTRIBUTING.md) and [development commands](AGENTS.md#development-and-verification)
 
 To preview the [project homepage](docs/index.html) locally, run the following from the repository root and then open [localhost:4173](http://localhost:4173).
 
@@ -50,4 +50,12 @@ To preview the [project homepage](docs/index.html) locally, run the following fr
 python3 -m http.server 4173 --directory docs
 ```
 
-Thanks to the build-order authors who share their guides on [AoE Companion](https://aoecompanion.com/).
+## Credits
+
+BuildSquire's original code is available under the [MIT License](LICENSE). Third-party materials retain their respective terms.
+
+Age of Empires II: Definitive Edition © Microsoft Corporation. The gameplay imagery in the BuildSquire documentation uses assets from the game under Microsoft's Game Content Usage Rules. Microsoft does not endorse BuildSquire and is not affiliated with the project. [Microsoft Game Content Usage Rules](https://www.xbox.com/en-US/developers/rules)
+
+Thanks to the build-order authors who share guides on AoE Companion. The Scout Rush test fixture is based on the guide of the same name. [AoE Companion credits](https://aoecompanion.com/about) · [Scout Rush guide](https://aoecompanion.com/build-guides/scout-rush)
+
+The homepage uses the Asul typeface under the SIL Open Font License 1.1. The bundled ASD-STE100 skill includes its own MIT license. [Asul license](docs/assets/fonts/asul-OFL.txt) · [ASD-STE100 skill license](.agents/skills/asd-ste100/LICENSE)

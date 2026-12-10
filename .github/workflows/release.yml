@@ -1,4 +1,4 @@
-name: Apple Silicon prerelease
+name: Apple Silicon build
 
 on:
   push:
@@ -16,8 +16,6 @@ jobs:
     runs-on: macos-26
     permissions:
       contents: read
-    outputs:
-      tag: ${{ steps.package.outputs.tag }}
     steps:
       - uses: actions/checkout@v7.0.1
         with:
@@ -44,8 +42,7 @@ jobs:
           rustup default stable
           pnpm tauri build --bundles dmg -- --locked
 
-      - name: Verify DMG and set release tag
-        id: package
+      - name: Verify DMG
         run: |
           dmgs=(src-tauri/target/release/bundle/dmg/*.dmg)
           if [[ ${#dmgs[@]} -ne 1 || ! -s ${dmgs[0]} ]]; then
@@ -53,75 +50,3 @@ jobs:
             exit 1
           fi
           hdiutil verify "${dmgs[0]}"
-          version=$(jq -er '.version | select(type == "string")' src-tauri/tauri.conf.json)
-          printf 'tag=v%s-main.%s\n' "$version" "$GITHUB_RUN_ID" >> "$GITHUB_OUTPUT"
-
-      - uses: actions/upload-artifact@v7.0.2
-        with:
-          name: apple-silicon-dmg
-          path: src-tauri/target/release/bundle/dmg/*.dmg
-          if-no-files-found: error
-          compression-level: 0
-          overwrite: true
-
-  publish:
-    name: Publish prerelease
-    needs: build
-    runs-on: ubuntu-24.04
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/download-artifact@v8.0.2
-        with:
-          name: apple-silicon-dmg
-          path: release
-
-      - name: Publish verified DMG
-        env:
-          GH_TOKEN: ${{ github.token }}
-          GH_REPO: ${{ github.repository }}
-          RELEASE_TAG: ${{ needs.build.outputs.tag }}
-        run: |
-          dmgs=(release/*.dmg)
-          if [[ ${#dmgs[@]} -ne 1 || ! -s ${dmgs[0]} ]]; then
-            echo 'Expected one non-empty Apple Silicon DMG.' >&2
-            exit 1
-          fi
-          dmg=${dmgs[0]}
-          asset_name=${dmg##*/}
-
-          tag_sha=$(gh api "repos/$GH_REPO/git/matching-refs/tags/$RELEASE_TAG" | \
-            jq -r --arg ref "refs/tags/$RELEASE_TAG" '.[] | select(.ref == $ref) | .object.sha')
-          if [[ -n $tag_sha && $tag_sha != "$GITHUB_SHA" ]]; then
-            echo "Tag $RELEASE_TAG points to a different commit." >&2
-            exit 1
-          fi
-
-          if release=$(gh release view "$RELEASE_TAG" --json isDraft,isPrerelease,targetCommitish,assets 2>&1); then
-            if jq -e '.isDraft == false' <<< "$release" > /dev/null; then
-              if [[ $tag_sha == "$GITHUB_SHA" ]] && jq -e --arg name "$asset_name" \
-                '.isPrerelease and any(.assets[]; .name == $name and .state == "uploaded" and .size > 0)' \
-                <<< "$release" > /dev/null; then
-                echo "Prerelease $RELEASE_TAG already has its DMG."
-                exit 0
-              fi
-              echo "Published release $RELEASE_TAG has unexpected metadata or assets." >&2
-              exit 1
-            fi
-            if ! jq -e --arg sha "$GITHUB_SHA" '.targetCommitish == $sha' <<< "$release" > /dev/null; then
-              echo "Draft release $RELEASE_TAG targets a different commit." >&2
-              exit 1
-            fi
-          else
-            if [[ $release != 'release not found' ]]; then
-              printf '%s\n' "$release" >&2
-              exit 1
-            fi
-            notes=$(printf 'Apple Silicon DMG with an ad hoc signature.\n\nCommit: `%s`\n\n[Build log](%s/%s/actions/runs/%s)' \
-              "$GITHUB_SHA" "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID")
-            gh release create "$RELEASE_TAG" --target "$GITHUB_SHA" \
-              --title "BuildSquire $RELEASE_TAG" --notes "$notes" --draft --prerelease --latest=false
-          fi
-
-          gh release upload "$RELEASE_TAG" "$dmg" --clobber
-          gh release edit "$RELEASE_TAG" --draft=false --prerelease --latest=false
