@@ -4,7 +4,7 @@ BuildSquire is a Tauri desktop companion for following Age of Empires II build o
 
 ## Required ASD-STE100 review
 
-1. Read the [asd-ste100 skill](.agents/skills/asd-ste100/SKILL.md) at the start of each chat that uses this repository. Apply it throughout the chat, including when the user does not name the skill.
+1. Read the [asd-ste100 skill](https://github.com/danyuchn/asd-ste100-skill) at the start of each chat that uses this repository. Keep a local copy in `~/.agents/skills/asd-ste100` when the skill is not available. Apply it throughout the chat, including when the user does not name the skill.
 2. Review every incoming prompt with the skill before you act. Use the review to clarify the request internally. Preserve its intent, requirements, limits, and degree of certainty.
 3. Review every prompt you write and every response before you send it. This includes prompts for subagents, progress updates, and final answers. Use the mode that the skill specifies for each type of text.
 
@@ -22,7 +22,7 @@ Apply the ASD-STE100 rules to English prose. Use the same clarity principles in 
 - [Build types](src/domain/build.types.ts#L1) define the shared model. [Scout Rush fixture](src/mocks/build.mock.ts#L3) supports reproducible development and verification.
 - [Tauri entry point](src-tauri/src/lib.rs#L62) owns native commands and window lifecycle. Check the window's capability when changing a native call. [Main capability](src-tauri/capabilities/default.json#L3) · [Overlay capability](src-tauri/capabilities/overlay.json#L3)
 - [Shared stylesheet](src/styles.css#L1) loads Tailwind theme and utilities and layers the existing application CSS. Follow that setup for both windows.
-- [.omx/plans/](.omx/plans/) can hold task-specific plans. Keep roadmap priorities and completion status in [SPEC.md](SPEC.md#development-checklist).
+- Keep task-specific plans outside the repository. Keep roadmap priorities and completion status in [SPEC.md](SPEC.md#development-checklist).
 
 ## Development and verification
 

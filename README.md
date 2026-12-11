@@ -68,4 +68,4 @@ Age of Empires II: Definitive Edition © Microsoft Corporation. The gameplay ima
 
 Thanks to the build-order authors who share guides on AoE Companion. The Scout Rush test fixture is based on the guide of the same name. [AoE Companion credits](https://aoecompanion.com/about) · [Scout Rush guide](https://aoecompanion.com/build-guides/scout-rush)
 
-The homepage uses the Asul typeface under the SIL Open Font License 1.1. The bundled ASD-STE100 skill includes its own MIT license. [Asul license](docs/assets/fonts/asul-OFL.txt) · [ASD-STE100 skill license](.agents/skills/asd-ste100/LICENSE)
+The homepage uses the Asul typeface under the SIL Open Font License 1.1. [Asul license](docs/assets/fonts/asul-OFL.txt)

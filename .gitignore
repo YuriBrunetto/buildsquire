@@ -13,10 +13,17 @@ dist-ssr
 /test-results/
 *.local
 
-# Local package cache and OMX runtime files
+# Local package cache and agent runtime files
 /.pnpm-store/
-/.omx/*
-!/.omx/plans/
+
+# Local agent tooling and skill installs
+.omx/
+.agents/skills/
+skills-lock.json
+
+# Impeccable: keep the shared project config
+.impeccable/*
+!.impeccable/config.json
 
 # Editor directories and files
 .vscode/*
