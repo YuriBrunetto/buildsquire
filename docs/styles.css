@@ -14,7 +14,6 @@
   --muted: #695b49;
   --rule: #d5c6ae;
   --accent: #89501f;
-  --status-ink: #653b19;
   --selection: #ecd0a6;
   --page-width: 73rem;
   --gutter: clamp(1rem, 4vw, 3rem);
@@ -145,21 +144,57 @@ h1, h2 {
   scroll-margin-block-start: 1rem;
 }
 
-.release-status {
+.download-button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
+  padding: 0.875rem 1.25rem;
+  border-radius: 0.75rem;
+  color: #fff;
+  background: var(--accent);
+  font-size: 1rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.download-button:hover {
+  color: #fff;
+  background: var(--ink);
+}
+
+.download-button svg {
+  flex: none;
+}
+
+.release-note {
+  max-inline-size: 44ch;
+  color: var(--muted);
+  font-size: 0.875rem;
+  text-wrap: pretty;
+}
+
+.release-note strong {
+  color: var(--ink);
+}
+
+.code-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   padding: 0.625rem 0.875rem;
   border: 1px solid var(--rule);
   border-radius: 0.75rem;
-  color: var(--status-ink);
+  color: var(--ink);
   background: var(--panel);
   font-size: 0.9375rem;
+  font-weight: 650;
+  text-decoration: none;
 }
 
-.release-status svg {
-  flex: none;
+.code-link:hover {
+  color: var(--accent);
+  border-color: var(--accent);
 }
 
 .release-platform, figcaption, .site-footer p {

@@ -2,9 +2,18 @@
 
 BuildSquire is a movable, always-on-top overlay for **Age of Empires II: Definitive Edition**. Import a build order from AoE Companion and follow it one step at a time during a match.
 
-**Download coming soon for Apple Silicon Macs.** You can [run BuildSquire from source](#run-from-source) today.
+**[Download BuildSquire for Apple Silicon Macs](https://github.com/YuriBrunetto/buildsquire/releases/latest).** BuildSquire uses an ad-hoc signature and is not notarized. If macOS blocks the first launch, open **System Settings → Privacy & Security** and select **Open Anyway**. You can also [run BuildSquire from source](#run-from-source).
 
 ![BuildSquire's Scout Rush overlay near the upper-right corner of a fullscreen Age of Empires II match, clear of the game controls and minimap.](docs/assets/buildsquire-fullscreen.webp)
+
+## Install on macOS
+
+1. Download the DMG from the [latest release](https://github.com/YuriBrunetto/buildsquire/releases/latest).
+2. Open the DMG and drag **BuildSquire** to **Applications**.
+3. Open BuildSquire. If macOS blocks the first launch, open **System Settings → Privacy & Security** and select **Open Anyway**.
+4. Check the SHA-256 on the release page if you want to verify the download.
+
+BuildSquire supports Apple Silicon Macs only. The app is not notarized because the project does not have an Apple Developer Program membership.
 
 ## Quick start
 
@@ -34,13 +43,14 @@ After installing dependencies, run these commands from the repository root.
 ```sh
 pnpm exec playwright install webkit
 pnpm test
-cargo test --locked --manifest-path src-tauri/Cargo.toml
+cargo test --locked --manifest-path src-tauri/Cargo.toml -- --test-threads=1
 ```
 
-The browser tests use local fixtures and mocked Tauri calls. The Rust transport tests use loopback sockets. Both suites run without access to live guides.
+The browser tests use local fixtures and mocked Tauri calls. The Rust transport tests use loopback sockets. Run the Rust tests serially so the socket tests do not compete. Both suites run without access to live guides.
 
 ## Project links
 
+- [Project homepage](https://yuribrunetto.github.io/buildsquire/)
 - [Development checklist](SPEC.md#development-checklist) and [public distribution status](SPEC.md#5-prepare-public-distribution)
 - [Contributor guide](CONTRIBUTING.md) and [development commands](AGENTS.md#development-and-verification)
 
