@@ -8,7 +8,7 @@ BuildSquire is a movable, always-on-top overlay for **Age of Empires II: Definit
 
 ## Quick start
 
-1. Copy the URL of a public AoE Companion guide. Try the [Franks 19 pop scouts community guide](https://aoecompanion.com/b/zhqw0x6kjq8) or the [Drush → Archers essential guide](https://aoecompanion.com/build-guides/dark-age-rush-archers).
+1. Copy the URL of a public AoE Companion guide. The [Scout Rush guide](https://aoecompanion.com/build-guides/scout-rush) shown above is a good first test. You can also try the [Franks 19 pop scouts community guide](https://aoecompanion.com/b/zhqw0x6kjq8) or the [Drush → Archers essential guide](https://aoecompanion.com/build-guides/dark-age-rush-archers).
 2. Paste the URL into BuildSquire and select **Import and open overlay**. If the import form is hidden, select **Import build** first.
 3. Drag the overlay clear of the minimap and game controls. Use **Back** and **Next** to move through the build at your own pace.
 
