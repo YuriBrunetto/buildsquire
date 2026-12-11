@@ -4,7 +4,7 @@ BuildSquire is a movable, always-on-top overlay for **Age of Empires II: Definit
 
 **Download coming soon for Apple Silicon Macs.** You can [run BuildSquire from source](#run-from-source) today.
 
-![BuildSquire's build-order overlay beside the Town Center in an Age of Empires II practice match, clear of the game controls and minimap.](docs/assets/buildsquire-in-match.webp)
+![BuildSquire's Scout Rush overlay near the upper-right corner of a fullscreen Age of Empires II match, clear of the game controls and minimap.](docs/assets/buildsquire-fullscreen.webp)
 
 ## Quick start
 
