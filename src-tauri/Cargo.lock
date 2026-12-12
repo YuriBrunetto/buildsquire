@@ -322,6 +322,7 @@ dependencies = [
  "tauri-build",
  "tauri-nspanel",
  "tauri-plugin-opener",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]

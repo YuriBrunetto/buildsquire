@@ -10,6 +10,8 @@ mod guide_session;
 #[cfg(target_os = "macos")]
 mod macos_overlay;
 mod saved_builds;
+#[cfg(target_os = "windows")]
+mod windows_overlay;
 
 const MAIN_LABEL: &str = "main";
 const OVERLAY_LABEL: &str = "overlay";
@@ -21,11 +23,11 @@ fn show_overlay(overlay: &WebviewWindow) -> Result<(), String> {
     #[cfg(target_os = "macos")]
     return macos_overlay::show(overlay);
 
-    #[cfg(not(target_os = "macos"))]
-    overlay
-        .show()
-        .and_then(|()| overlay.set_focus())
-        .map_err(|error| error.to_string())
+    #[cfg(target_os = "windows")]
+    return windows_overlay::show(overlay);
+
+    #[cfg(not(any(target_os = "macos", target_os = "windows")))]
+    overlay.show().map_err(|error| error.to_string())
 }
 
 // Learn more about Tauri commands at https://tauri.app/develop/calling-rust/
@@ -87,7 +89,7 @@ fn open_overlay_window(app: &AppHandle) -> Result<(), String> {
     });
     let show_after_creation = cfg!(target_os = "macos") || position.is_some();
 
-    let overlay = WebviewWindowBuilder::new(app, OVERLAY_LABEL, WebviewUrl::App("/overlay".into()))
+    let builder = WebviewWindowBuilder::new(app, OVERLAY_LABEL, WebviewUrl::App("/overlay".into()))
         .title("BuildSquire Overlay")
         .inner_size(300.0, 320.0)
         .decorations(false)
@@ -96,9 +98,11 @@ fn open_overlay_window(app: &AppHandle) -> Result<(), String> {
         .accept_first_mouse(true)
         .skip_taskbar(true)
         .shadow(true)
-        .visible(!show_after_creation)
-        .build()
-        .map_err(|error| error.to_string())?;
+        .visible(!show_after_creation);
+    // A non-focusable window keeps game input when the player clicks **Next**.
+    #[cfg(target_os = "windows")]
+    let builder = builder.focusable(false);
+    let overlay = builder.build().map_err(|error| error.to_string())?;
 
     if let Some(position) = position {
         if let Err(error) = overlay.set_position(position) {
