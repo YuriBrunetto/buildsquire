@@ -56,7 +56,7 @@ jobs:
             exit 1
           fi
           installer=${installers[0]}
-          sha256sum "$installer" > "$installer.sha256"
+          ( cd "$(dirname "$installer")" && sha256sum "$(basename "$installer")" > "$(basename "$installer").sha256" )
           cat "$installer.sha256"
           mkdir -p release
           cp "$installer" "$installer.sha256" release/
@@ -87,7 +87,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
           RELEASE_TAG: ${{ github.ref_name }}
-          RELEASE_URL: ${{ github.server_url }}/${{ github.repository }}/blob/main/docs/windows-testing.md
+          RELEASE_URL: ${{ github.server_url }}/${{ github.repository }}/blob/${{ github.ref_name }}/docs/windows-testing.md
         run: |
           installers=(release/*.exe)
           sums=(release/*.sha256)
