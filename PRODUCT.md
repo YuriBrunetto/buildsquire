@@ -22,16 +22,17 @@ BuildSquire turns a public AoE Companion guide into a movable, always-on-top ove
 
 ## Operating Context
 
-- Before play, paste a supported AoE Companion guide URL into the launcher and select **Import and open overlay**.
+- Before play, paste a supported AoE Companion guide URL into the launcher and select **Import and open overlay**, or start a saved build from the library.
 - During play, place the overlay clear of the minimap and game controls. Read the current actions and use **Back** and **Next** to move through the guide.
 - The packaged MVP passed practice matches in both Windowed and Full screen mode in the native macOS edition of Age of Empires II: Definitive Edition. The overlay stayed visible while the game had focus, and a single click advanced the guide in both modes. [Release checklist](SPEC.md#4-verify-the-packaged-mvp)
 
 ## Capabilities and Constraints
 
 - The MVP imports public AoE Companion community and essential guides. The overlay shows one step at a time with its ordered actions and follow-ups, step position, villager count or range, and age when available.
+- Imported builds are saved to a local library. The library lists each build with its step count, survives a restart, and starts a saved build at step 1.
 - One guide and its progress live in memory. Reopening the overlay resumes the same step. Importing a replacement starts at step 1. Quitting BuildSquire clears the session.
 - A failed import preserves the active guide and its progress. If the overlay fails to open after a successful import, the launcher offers **Reopen overlay** without fetching the guide again.
-- Global shortcuts, saved builds, additional guide sources, and exclusive fullscreen on other platforms are deferred. [MVP behavior](SPEC.md#mvp-behavior)
+- Global shortcuts, additional guide sources, and exclusive fullscreen on other platforms are deferred. [MVP behavior](SPEC.md#mvp-behavior)
 
 ## Evidence on Hand
 
