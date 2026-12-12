@@ -35,7 +35,7 @@ Windows 11 includes WebView2. Windows 10 needs the [Evergreen WebView2 Runtime](
 
 Open a [Windows test report](https://github.com/YuriBrunetto/buildsquire/issues/new?template=windows-test.yml). Include these items:
 
-- The build tag, for example `v0.1.1-windows.1`.
+- The build tag, for example `v0.1.0-windows.1`.
 - Your Windows version and architecture.
 - The game display mode.
 - Whether the overlay stayed above the game.

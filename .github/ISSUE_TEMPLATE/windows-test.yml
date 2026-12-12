@@ -14,7 +14,7 @@ body:
     attributes:
       label: Build tag
       description: The release tag of the test build.
-      placeholder: v0.1.1-windows.1
+      placeholder: v0.1.0-windows.1
     validations:
       required: true
   - type: input
