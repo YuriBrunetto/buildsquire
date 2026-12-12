@@ -135,6 +135,21 @@
   border-block: 1px solid var(--rule);
 }
 
+.launcher-session h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.launcher-session h2::before {
+  content: "";
+  flex: none;
+  inline-size: 7px;
+  block-size: 7px;
+  border-radius: 50%;
+  background: var(--green);
+}
+
 .launcher-guide {
   min-width: 0;
   overflow-wrap: anywhere;
@@ -215,11 +230,6 @@
 .launcher-saved-action {
   grid-area: 1 / 2 / span 2;
   text-align: end;
-}
-
-.launcher-saved-open[aria-disabled="false"] .launcher-saved-action,
-.launcher-saved-open.is-opening .launcher-saved-action {
-  color: var(--accent);
 }
 
 .launcher-saved-error {

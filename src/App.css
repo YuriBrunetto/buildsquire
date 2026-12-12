@@ -6,17 +6,23 @@
   --muted: #b9b9b9;
   --rule: #414141;
   --control-border: #858585;
-  --accent: #dedede;
-  --accent-hover: #ededed;
-  --accent-pressed: #c7c7c7;
-  --accent-ink: #191919;
+  --gold: #f3b74c;
+  --gold-hover: #ffca6e;
+  --gold-pressed: #d9a03a;
+  --gold-ink: #1a1408;
+  --green: #6fe0a1;
+  --green-soft: #20372b;
+  --accent: var(--gold);
+  --accent-hover: var(--gold-hover);
+  --accent-pressed: var(--gold-pressed);
+  --accent-ink: var(--gold-ink);
   --focus: #f4f4f4;
   --secondary-hover: #303030;
   --secondary-pressed: #383838;
   --disabled-fill: #282828;
   --disabled-ink: #999999;
   --error: #ffab9a;
-  --selection: #505050;
+  --selection: #4a3a1e;
   --control-height: 46px;
   --control-padding: 9px 13px;
 
@@ -119,10 +125,14 @@ body {
 }
 
 .progress-text {
-  color: var(--muted);
+  color: var(--green);
   font-size: 0.8125rem;
   line-height: 1.25;
   font-variant-numeric: tabular-nums;
+}
+
+#more-actions {
+  color: var(--muted);
 }
 
 .overlay {

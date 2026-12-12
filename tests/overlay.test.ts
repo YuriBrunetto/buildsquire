@@ -52,11 +52,11 @@ test("keeps both windows dark when the system appearance changes", async ({ page
   async function expectDarkWindows() {
     await expect(page.locator("html")).toHaveCSS("color-scheme", "dark");
     await expect(page.locator("html")).toHaveCSS("background-color", "rgb(25, 25, 25)");
-    await expect(page.getByRole("button", { name: "Import and open overlay" })).toHaveCSS("background-color", "rgb(222, 222, 222)");
+    await expect(page.getByRole("button", { name: "Import and open overlay" })).toHaveCSS("background-color", "rgb(243, 183, 76)");
     await expect(overlay.locator("html")).toHaveCSS("color-scheme", "dark");
     await expect(overlay.getByRole("main")).toHaveCSS("background-color", "rgb(36, 36, 36)");
     await expect(actions(overlay)).toHaveCSS("color", "rgb(244, 244, 244)");
-    await expect(nextButton(overlay)).toHaveCSS("background-color", "rgb(222, 222, 222)");
+    await expect(nextButton(overlay)).toHaveCSS("background-color", "rgb(243, 183, 76)");
   }
 
   await expectDarkWindows();

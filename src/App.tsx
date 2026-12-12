@@ -219,7 +219,7 @@ function App() {
                 <p className="progress-text">Step {session.stepIndex + 1} of {session.build.steps.length}</p>
               </div>
               <button
-                className="control button launcher-secondary"
+                className="control button button-primary launcher-secondary"
                 type="button"
                 aria-disabled={busy}
                 onClick={() => void showGuide({ kind: "reopen" })}
