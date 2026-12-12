@@ -5,50 +5,135 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>BuildSquire — An Age of Empires II build order overlay</title>
     <meta name="description" content="Follow your Age of Empires II build order in a movable overlay. Import a public AoE Companion guide and advance one step at a time. Download for Apple Silicon Macs.">
-    <meta name="theme-color" content="#f5efe3">
+    <meta name="theme-color" content="#191919">
     <link rel="icon" type="image/svg+xml" href="./assets/buildsquire.svg">
+    <link rel="preload" href="./assets/fonts/asul-700-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="./styles.css">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="BuildSquire — An Age of Empires II build order overlay">
+    <meta property="og:description" content="Follow your Age of Empires II build order in a movable overlay. Import a public AoE Companion guide and advance one step at a time. Download for Apple Silicon Macs.">
+    <meta property="og:url" content="https://yuribrunetto.github.io/buildsquire/">
+    <meta property="og:image" content="https://yuribrunetto.github.io/buildsquire/assets/buildsquire-og.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="BuildSquire's Scout Rush overlay over a fullscreen Age of Empires II match.">
+    <meta name="twitter:card" content="summary_large_image">
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
-    <header class="site-header wrap" id="top">
-      <span class="wordmark"><img src="./assets/buildsquire.svg" alt="" width="32" height="32">BuildSquire</span>
-      <nav aria-label="Main navigation">
-        <a href="#how-it-works">How it works</a>
-      </nav>
+    <header class="site-header" id="top">
+      <div class="wrap header-inner">
+        <a class="wordmark" href="#top"><img src="./assets/buildsquire.svg" alt="" width="32" height="32">BuildSquire</a>
+        <nav aria-label="Main navigation">
+          <a class="nav-link" href="#how-it-works">How it works</a>
+          <a class="header-download" href="https://github.com/YuriBrunetto/buildsquire/releases/download/v0.1.0/BuildSquire_0.1.0_aarch64.dmg">
+            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M10 3v9"/>
+              <path d="m6.5 8.5 3.5 3.5 3.5-3.5"/>
+              <path d="M4 16h12"/>
+            </svg>
+            Download
+          </a>
+        </nav>
+      </div>
     </header>
 
     <main id="main" tabindex="-1">
       <section class="hero wrap" aria-labelledby="hero-title">
         <div class="hero-copy">
-          <h1 id="hero-title">Follow your build order <span>in-game.</span></h1>
-          <p>Paste an AoE Companion guide and keep the next step visible while you play Age of Empires II.</p>
-          <div class="release" id="download">
-            <a class="download-button" href="https://github.com/YuriBrunetto/buildsquire/releases/latest">
-              <svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M10 3v9"/>
-                <path d="m6.5 8.5 3.5 3.5 3.5-3.5"/>
-                <path d="M4 16h12"/>
-              </svg>
-              Download for Apple Silicon
-            </a>
-            <p class="release-platform">macOS · Apple Silicon</p>
-            <p class="release-note">Not notarized. If macOS blocks the first launch, open <strong>System Settings → Privacy &amp; Security</strong> and select <strong>Open Anyway</strong>.</p>
-            <a class="code-link" href="https://github.com/YuriBrunetto/buildsquire">View code on GitHub</a>
+          <h1 id="hero-title">Follow your build&nbsp;order <span>in-game.</span></h1>
+          <div class="hero-side">
+            <p class="hero-lede">Paste an <a href="https://aoecompanion.com/">AoE Companion</a> guide and keep the next step visible in an always-on-top overlay while you play Age of Empires II.</p>
+            <div class="release" id="download">
+              <a class="download-button" href="https://github.com/YuriBrunetto/buildsquire/releases/download/v0.1.0/BuildSquire_0.1.0_aarch64.dmg">
+                <svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M10 3v9"/>
+                  <path d="m6.5 8.5 3.5 3.5 3.5-3.5"/>
+                  <path d="M4 16h12"/>
+                </svg>
+                Download for Apple Silicon
+              </a>
+              <p class="release-platform">v0.1.0 · macOS · Apple Silicon (.dmg) · <a href="https://github.com/YuriBrunetto/buildsquire/releases">All releases</a></p>
+              <a class="code-link" href="https://github.com/YuriBrunetto/buildsquire">
+                View code on GitHub
+                <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 11 11 5"/>
+                  <path d="M6 5h5v5"/>
+                </svg>
+              </a>
+            </div>
           </div>
         </div>
 
         <figure class="match">
-          <img src="./assets/buildsquire-fullscreen.webp" width="1600" height="900" alt="BuildSquire's Scout Rush overlay near the upper-right corner of a fullscreen Age of Empires II match, clear of the game controls and minimap.">
           <figcaption>
             <span>BuildSquire over a fullscreen Age of Empires II match.</span>
-            <span><strong>Step 1 of 16</strong> · Queue up villagers.</span>
+            <span><strong>Step 1 of 16</strong> · Queue villagers and start two houses.</span>
           </figcaption>
+          <div class="match-proof">
+            <div class="match-frame">
+              <div class="build-rail" aria-hidden="true">
+                <span class="rail-label">Scout Rush <span class="rail-count">16 steps</span></span>
+                <span class="rail-item is-current"><span class="rail-dot"></span>Queue villagers</span>
+                <span class="rail-item">Three on sheep</span>
+                <span class="rail-item">First lumber camp</span>
+                <span class="rail-item">Add to wood</span>
+              </div>
+              <picture>
+                <source media="(max-width: 640px)" srcset="./assets/buildsquire-overlay-crop.webp" width="400" height="640">
+                <img src="./assets/buildsquire-fullscreen.webp" width="1600" height="900" alt="BuildSquire's Scout Rush overlay near the upper-right corner of a fullscreen Age of Empires II match, clear of the game controls and minimap.">
+              </picture>
+            </div>
+            <div class="match-detail">
+              <img src="./assets/buildsquire-overlay-detail.webp" width="264" height="430" alt="Close view of the same match: the Scout Rush step text and the Next control at reading size.">
+            </div>
+          </div>
         </figure>
+
+        <p class="release-note">Not notarized. If macOS blocks the first launch, open <strong>System Settings → Privacy &amp; Security</strong> and select <strong>Open Anyway</strong>. <a href="https://github.com/YuriBrunetto/buildsquire/issues">Report an issue</a>.</p>
+      </section>
+
+      <section class="capabilities wrap" aria-labelledby="capabilities-title">
+        <h2 id="capabilities-title" class="sr-only">What the overlay does</h2>
+        <ul role="list">
+          <li>
+            <svg aria-hidden="true" width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="7" width="12" height="10" rx="2"/>
+              <path d="M7 7V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2"/>
+            </svg>
+            <div>
+              <h3>Always on top</h3>
+              <p>Stays above the game. Tested in Windowed and Full screen mode.</p>
+            </div>
+          </li>
+          <li>
+            <svg aria-hidden="true" width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 7.5A2.5 2.5 0 0 1 5.5 5h3l2 2h6A2.5 2.5 0 0 1 19 9.5v7a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 3 16.5Z"/>
+              <path d="M8 12.5h6"/>
+            </svg>
+            <div>
+              <h3>Saved offline</h3>
+              <p>Imported builds wait in your library for the next match.</p>
+            </div>
+          </li>
+          <li>
+            <svg aria-hidden="true" width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M11 3v16M3 11h16"/>
+              <path d="m8 6 3-3 3 3M8 16l3 3 3-3M6 8 3 11l3 3M16 8l3 3-3 3"/>
+            </svg>
+            <div>
+              <h3>Clear of the controls</h3>
+              <p>Drag the overlay away from the minimap and game controls.</p>
+            </div>
+          </li>
+        </ul>
       </section>
 
       <section class="walkthrough wrap" id="how-it-works" aria-labelledby="walkthrough-title">
-        <h2 id="walkthrough-title">How it works</h2>
+        <div class="walkthrough-intro">
+          <h2 id="walkthrough-title">How it works</h2>
+          <p>From a guide link to the next step in the match.</p>
+        </div>
         <ol class="steps" role="list">
           <li>
             <span class="step-number" aria-hidden="true">1</span>
@@ -72,6 +157,26 @@
             </div>
           </li>
         </ol>
+      </section>
+
+      <section class="closing wrap" aria-labelledby="closing-title">
+        <div class="closing-panel">
+          <div>
+            <h2 id="closing-title">Ready for your next <span>match?</span></h2>
+            <p>Import a guide, open the overlay, and keep the next step in view.</p>
+          </div>
+          <div class="closing-actions">
+            <a class="download-button" href="https://github.com/YuriBrunetto/buildsquire/releases/download/v0.1.0/BuildSquire_0.1.0_aarch64.dmg">
+              <svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M10 3v9"/>
+                <path d="m6.5 8.5 3.5 3.5 3.5-3.5"/>
+                <path d="M4 16h12"/>
+              </svg>
+              Download for Apple Silicon
+            </a>
+            <a class="code-link" href="https://github.com/YuriBrunetto/buildsquire">View code on GitHub</a>
+          </div>
+        </div>
       </section>
     </main>
 
