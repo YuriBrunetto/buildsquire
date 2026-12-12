@@ -1,0 +1,90 @@
+name: Windows test report
+description: Report the result of a Windows test build.
+title: "[Windows] "
+labels: ["needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for testing. BuildSquire supports macOS on Apple Silicon. Windows is experimental.
+
+        Follow the [test steps](https://github.com/YuriBrunetto/buildsquire/blob/main/docs/windows-testing.md) before you send this report.
+  - type: input
+    id: build
+    attributes:
+      label: Build tag
+      description: The release tag of the test build.
+      placeholder: v0.1.1-windows.1
+    validations:
+      required: true
+  - type: input
+    id: windows
+    attributes:
+      label: Windows version and architecture
+      placeholder: Windows 11 24H2, x64
+    validations:
+      required: true
+  - type: dropdown
+    id: display-mode
+    attributes:
+      label: Game display mode
+      options:
+        - Windowed
+        - Full screen
+        - Windowed and Full screen
+    validations:
+      required: true
+  - type: dropdown
+    id: overlay-above
+    attributes:
+      label: Did the overlay stay above the game?
+      options:
+        - "Yes"
+        - "No"
+        - Partly
+    validations:
+      required: true
+  - type: dropdown
+    id: game-input
+    attributes:
+      label: What happened to game input after you clicked Next?
+      options:
+        - The game kept input.
+        - The game lost focus and returned after a click.
+        - The game stopped responding to input.
+        - The game paused.
+    validations:
+      required: true
+  - type: input
+    id: display
+    attributes:
+      label: Display scaling and monitor count
+      placeholder: 150%, two monitors
+  - type: textarea
+    id: steps
+    attributes:
+      label: What you did
+      description: Include the guide URL and the actions you took.
+      placeholder: |
+        Guide: https://aoecompanion.com/build-guides/scout-rush
+        1. Imported the guide.
+        2. Started a match against the AI in Windowed mode.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What happened
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks you completed
+      options:
+        - label: Imported a guide
+        - label: Opened the overlay
+        - label: Dragged the overlay
+        - label: Advanced with Next
+        - label: Closed and reopened the overlay
+        - label: Opened the overlay after a restart

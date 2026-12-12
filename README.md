@@ -15,6 +15,10 @@ BuildSquire is a movable, always-on-top overlay for **Age of Empires II: Definit
 
 BuildSquire supports Apple Silicon Macs only. The app is not notarized because the project does not have an Apple Developer Program membership.
 
+## Windows (experimental)
+
+Windows is under test and not supported. The test build is unsigned and uses WebView2. Follow the [Windows test steps](docs/windows-testing.md) and send a [Windows test report](https://github.com/YuriBrunetto/buildsquire/issues/new?template=windows-test.yml).
+
 ## Quick start
 
 1. Copy the URL of a public AoE Companion guide. The [Scout Rush guide](https://aoecompanion.com/build-guides/scout-rush) shown above is a good first test. You can also try the [Franks 19 pop scouts community guide](https://aoecompanion.com/b/zhqw0x6kjq8) or the [Drush → Archers essential guide](https://aoecompanion.com/build-guides/dark-age-rush-archers).

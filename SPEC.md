@@ -125,6 +125,14 @@ This milestone builds on the launcher integration and can proceed alongside publ
   - An intermediate package with the BuildSquire display name used the original bundle identifier and opened both guides from a copy of the pre-rename test library while offline on macOS 27.2 (26B123, arm64). Advancing, closing, and reopening resumed step 2. Selecting the other guide opened step 1. The saved library stayed byte for byte identical.
   - The app copies the saved library into the new BuildSquire data directory on first access. On macOS 27.2 (26B123, arm64), the packaged app migrated a copy of the previous test library offline, opened both guides, and resumed step 2 after closing and reopening the overlay. The migrated and source files matched byte for byte. All 24 Rust tests passed in a serial run, and all 40 Playwright tests, the frontend build, and the locked Cargo check passed. The rebuilt DMG checksum, mounted app signature, and bundle identifier verified. [Migration](src-tauri/src/saved_builds.rs#L145) · [Bundle identifier](src-tauri/tauri.conf.json#L5)
 
+### 7. Test an experimental Windows build
+
+This milestone keeps macOS on Apple Silicon as the supported platform. Windows is tested through an unsigned build before any promotion.
+
+- [ ] **F31 · Prove the Windows overlay.** Build the app on Windows and test it in a match. Acceptance: the overlay stays above the game in Windowed mode, and a click on **Next** does not take focus from the game or stop game input. Record the Windows version, game display mode, build tag, and outcome. [Windows overlay](src-tauri/src/windows_overlay.rs#L1) · [Overlay window](src-tauri/src/lib.rs#L92)
+  - Prepared on December 12, 2026: the overlay window uses `WS_EX_NOACTIVATE` through `focusable(false)`, and `windows_overlay::show` reasserts the topmost position without activation. The [Windows workflow](.github/workflows/windows.yml#L1) builds an unsigned NSIS installer and publishes a prerelease on a `v*-windows.*` tag. The macOS checks still passed. The Windows build and the match test remain open.
+- [ ] **F32 · Deliver the Windows test build.** Publish the installer as a prerelease, recruit 5 to 8 testers, and collect the [Windows test report](.github/ISSUE_TEMPLATE/windows-test.yml#L1) results. Acceptance: focus and topmost results from at least three testers, with no report of a broken overlay. Record the outcomes here before any Windows promotion.
+
 ## Risks and mitigations
 
 | Risk | Mitigation |
@@ -132,3 +140,4 @@ This milestone builds on the launcher integration and can proceed alongside publ
 | A guide route changes or returns a response without steps. | Prove both routes through the desktop client, keep format handling in one parser, and use small original fixtures that capture the observed structure. [Import checklist](#2-prove-import-and-normalize-the-data) |
 | A window opens with stale data or a launch error hides a successful import. | Check replacement during mount and while open. Keep the committed session available for reopen. [Integration checklist](#3-connect-the-launcher-session-and-overlay) |
 | The game covers the overlay or switching focus interrupts play. | Exercise the fixture early and repeat the scenario with the packaged app. Record the environment with both results. [Fixture checklist](#1-finish-the-fixture-overlay) · [Release checklist](#4-verify-the-packaged-mvp) |
+| Windows has no equivalent for the macOS panel, so a click on **Next** can take focus from the game. | Create the overlay as a non-activating topmost window and test it in a real Windows match before any promotion. [Windows checklist](#7-test-an-experimental-windows-build) |

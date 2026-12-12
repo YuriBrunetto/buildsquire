@@ -33,6 +33,7 @@ BuildSquire turns a public AoE Companion guide into a movable, always-on-top ove
 - One guide and its progress live in memory. Reopening the overlay resumes the same step. Importing a replacement starts at step 1. Quitting BuildSquire clears the session.
 - A failed import preserves the active guide and its progress. If the overlay fails to open after a successful import, the launcher offers **Reopen overlay** without fetching the guide again.
 - Global shortcuts, additional guide sources, and exclusive fullscreen on other platforms are deferred. [MVP behavior](SPEC.md#mvp-behavior)
+- macOS on Apple Silicon is the supported platform. Windows is under test through an unsigned build. Windows support depends on a non-activating overlay window that keeps game input when the player clicks **Next**. [Windows checklist](SPEC.md#7-test-an-experimental-windows-build)
 
 ## Evidence on Hand
 
