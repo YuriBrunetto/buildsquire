@@ -4,7 +4,7 @@ BuildSquire is a movable, always-on-top overlay for **Age of Empires II: Definit
 
 **[Download BuildSquire for Apple Silicon Macs](https://github.com/YuriBrunetto/buildsquire/releases/latest).** BuildSquire uses an ad-hoc signature and is not notarized. If macOS blocks the first launch, open **System Settings → Privacy & Security** and select **Open Anyway**. Windows is experimental: [download the Windows x64 test build](https://github.com/YuriBrunetto/buildsquire/releases/download/v0.1.0-windows.1/BuildSquire_0.1.0_x64-setup.exe). You can also [run BuildSquire from source](#run-from-source).
 
-![BuildSquire's Scout Rush overlay near the upper-right corner of a fullscreen Age of Empires II match, clear of the game controls and minimap.](docs/assets/buildsquire-fullscreen.webp)
+![BuildSquire's Scout Rush overlay near the upper-right corner of a fullscreen Age of Empires II match, clear of the game controls and minimap.](docs/assets/buildsquire-readme.webp)
 
 ## Install on macOS
 
