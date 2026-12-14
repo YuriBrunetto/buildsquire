@@ -2,7 +2,7 @@
 
 BuildSquire supports macOS on Apple Silicon. Windows is experimental. This page lists the install steps and the test checks for the Windows test build.
 
-Windows support is not ready for promotion. Do not publish the installer outside the test group.
+Windows support is not ready for promotion. The test build is a prerelease, and macOS on Apple Silicon remains the supported platform.
 
 ## Before you start
 

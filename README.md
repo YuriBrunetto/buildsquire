@@ -2,7 +2,7 @@
 
 BuildSquire is a movable, always-on-top overlay for **Age of Empires II: Definitive Edition**. Import a build order from AoE Companion and follow it one step at a time during a match.
 
-**[Download BuildSquire for Apple Silicon Macs](https://github.com/YuriBrunetto/buildsquire/releases/latest).** BuildSquire uses an ad-hoc signature and is not notarized. If macOS blocks the first launch, open **System Settings → Privacy & Security** and select **Open Anyway**. You can also [run BuildSquire from source](#run-from-source).
+**[Download BuildSquire for Apple Silicon Macs](https://github.com/YuriBrunetto/buildsquire/releases/latest).** BuildSquire uses an ad-hoc signature and is not notarized. If macOS blocks the first launch, open **System Settings → Privacy & Security** and select **Open Anyway**. Windows is experimental: [download the Windows x64 test build](https://github.com/YuriBrunetto/buildsquire/releases/download/v0.1.0-windows.1/BuildSquire_0.1.0_x64-setup.exe). You can also [run BuildSquire from source](#run-from-source).
 
 ![BuildSquire's Scout Rush overlay near the upper-right corner of a fullscreen Age of Empires II match, clear of the game controls and minimap.](docs/assets/buildsquire-fullscreen.webp)
 
@@ -13,11 +13,17 @@ BuildSquire is a movable, always-on-top overlay for **Age of Empires II: Definit
 3. Open BuildSquire. If macOS blocks the first launch, open **System Settings → Privacy & Security** and select **Open Anyway**.
 4. Check the SHA-256 on the release page if you want to verify the download.
 
-BuildSquire supports Apple Silicon Macs only. The app is not notarized because the project does not have an Apple Developer Program membership.
+macOS support is limited to Apple Silicon Macs. The app is not notarized because the project does not have an Apple Developer Program membership.
 
 ## Windows (experimental)
 
-Windows is under test and not supported. The test build is unsigned and uses WebView2. Follow the [Windows test steps](docs/windows-testing.md) and send a [Windows test report](https://github.com/YuriBrunetto/buildsquire/issues/new?template=windows-test.yml).
+Windows is under test and not supported. The current test build is [v0.1.0-windows.1](https://github.com/YuriBrunetto/buildsquire/releases/tag/v0.1.0-windows.1): [download BuildSquire_0.1.0_x64-setup.exe](https://github.com/YuriBrunetto/buildsquire/releases/download/v0.1.0-windows.1/BuildSquire_0.1.0_x64-setup.exe).
+
+- Use Windows 10 or 11 on x64. Windows 11 includes WebView2. The installer installs the [WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/) when it is missing.
+- The installer is unsigned. If Windows shows a SmartScreen warning, select **More info**, then **Run anyway**.
+- Full screen mode may hide the overlay. Test Windowed mode first.
+
+Follow the [Windows test steps](docs/windows-testing.md) and send a [Windows test report](https://github.com/YuriBrunetto/buildsquire/issues/new?template=windows-test.yml).
 
 ## Quick start
 
