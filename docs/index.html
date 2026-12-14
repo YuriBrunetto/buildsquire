@@ -4,14 +4,14 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>BuildSquire — An Age of Empires II build order overlay</title>
-    <meta name="description" content="Follow your Age of Empires II build order in a movable overlay. Import a public AoE Companion guide and advance one step at a time. Download for Apple Silicon Macs.">
+    <meta name="description" content="Follow your Age of Empires II build order in a movable overlay. Import a public AoE Companion guide and advance one step at a time. Download for Apple Silicon Macs, or try the experimental Windows x64 test build.">
     <meta name="theme-color" content="#191919">
     <link rel="icon" type="image/svg+xml" href="./assets/buildsquire.svg">
     <link rel="preload" href="./assets/fonts/asul-700-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="./styles.css">
     <meta property="og:type" content="website">
     <meta property="og:title" content="BuildSquire — An Age of Empires II build order overlay">
-    <meta property="og:description" content="Follow your Age of Empires II build order in a movable overlay. Import a public AoE Companion guide and advance one step at a time. Download for Apple Silicon Macs.">
+    <meta property="og:description" content="Follow your Age of Empires II build order in a movable overlay. Import a public AoE Companion guide and advance one step at a time. Download for Apple Silicon Macs, or try the experimental Windows x64 test build.">
     <meta property="og:url" content="https://yuribrunetto.github.io/buildsquire/">
     <meta property="og:image" content="https://yuribrunetto.github.io/buildsquire/assets/buildsquire-og.jpg">
     <meta property="og:image:width" content="1200">
@@ -26,7 +26,7 @@
         <a class="wordmark" href="#top"><img src="./assets/buildsquire.svg" alt="" width="32" height="32">BuildSquire</a>
         <nav aria-label="Main navigation">
           <a class="nav-link" href="#how-it-works">How it works</a>
-          <a class="header-download" href="https://github.com/YuriBrunetto/buildsquire/releases/download/v0.1.0/BuildSquire_0.1.0_aarch64.dmg">
+          <a class="header-download" href="https://github.com/YuriBrunetto/buildsquire/releases/download/v0.1.0/BuildSquire_0.1.0_aarch64.dmg" data-download>
             <svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
               <path d="M10 3v9"/>
               <path d="m6.5 8.5 3.5 3.5 3.5-3.5"/>
@@ -45,15 +45,15 @@
           <div class="hero-side">
             <p class="hero-lede">Paste an <a href="https://aoecompanion.com/">AoE Companion</a> guide and keep the next step visible in an always-on-top overlay while you play Age of Empires II.</p>
             <div class="release" id="download">
-              <a class="download-button" href="https://github.com/YuriBrunetto/buildsquire/releases/download/v0.1.0/BuildSquire_0.1.0_aarch64.dmg">
+              <a class="download-button" href="https://github.com/YuriBrunetto/buildsquire/releases/download/v0.1.0/BuildSquire_0.1.0_aarch64.dmg" data-download>
                 <svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M10 3v9"/>
                   <path d="m6.5 8.5 3.5 3.5 3.5-3.5"/>
                   <path d="M4 16h12"/>
                 </svg>
-                Download for Apple Silicon
+                <span data-download-label>Download for Apple Silicon</span>
               </a>
-              <p class="release-platform">v0.1.0 · macOS · Apple Silicon (.dmg) · <a href="https://github.com/YuriBrunetto/buildsquire/releases">All releases</a></p>
+              <p class="release-platform"><span data-release-meta>v0.1.0 · macOS · Apple Silicon (.dmg)</span> <span class="release-platform-all">· <a href="https://github.com/YuriBrunetto/buildsquire/releases">All releases</a></span></p>
               <a class="code-link" href="https://github.com/YuriBrunetto/buildsquire">
                 View code on GitHub
                 <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
@@ -110,7 +110,9 @@
           </div>
         </figure>
 
-        <p class="release-note">Not notarized. If macOS blocks the first launch, open <strong>System Settings → Privacy &amp; Security</strong> and select <strong>Open Anyway</strong>. <a href="https://github.com/YuriBrunetto/buildsquire/issues">Report an issue</a>.</p>
+        <p class="release-note" data-release-note="macos">Not notarized. If macOS blocks the first launch, open <strong>System Settings → Privacy &amp; Security</strong> and select <strong>Open Anyway</strong>. <a href="https://github.com/YuriBrunetto/buildsquire/issues">Report an issue</a>.</p>
+        <p class="release-note" data-release-note="windows" hidden>Experimental Windows test build. Windows is not supported yet. The installer is unsigned. If Windows shows a SmartScreen warning, select <strong>More info</strong>, then <strong>Run anyway</strong>. <a href="https://github.com/YuriBrunetto/buildsquire/blob/main/docs/windows-testing.md">Test steps</a> · <a href="https://github.com/YuriBrunetto/buildsquire/issues/new?template=windows-test.yml">Report a result</a>.</p>
+        <p class="release-note" data-release-note="other" hidden>BuildSquire has builds for Apple Silicon Macs and an experimental Windows x64 test build. <a href="https://github.com/YuriBrunetto/buildsquire/releases">See all releases</a>.</p>
       </section>
 
       <section class="capabilities wrap" aria-labelledby="capabilities-title">
@@ -186,13 +188,13 @@
             <p>Import a guide, open the overlay, and keep the next step in view.</p>
           </div>
           <div class="closing-actions">
-            <a class="download-button" href="https://github.com/YuriBrunetto/buildsquire/releases/download/v0.1.0/BuildSquire_0.1.0_aarch64.dmg">
+            <a class="download-button" href="https://github.com/YuriBrunetto/buildsquire/releases/download/v0.1.0/BuildSquire_0.1.0_aarch64.dmg" data-download>
               <svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M10 3v9"/>
                 <path d="m6.5 8.5 3.5 3.5 3.5-3.5"/>
                 <path d="M4 16h12"/>
               </svg>
-              Download for Apple Silicon
+              <span data-download-label>Download for Apple Silicon</span>
             </a>
             <a class="code-link" href="https://github.com/YuriBrunetto/buildsquire">View code on GitHub</a>
           </div>
@@ -203,9 +205,10 @@
     <footer class="site-footer">
       <div class="wrap footer-content">
         <a class="wordmark" href="#top"><img src="./assets/buildsquire.svg" alt="" width="24" height="24">BuildSquire</a>
-        <p>Download the Apple Silicon installer from <a href="https://github.com/YuriBrunetto/buildsquire/releases/latest">GitHub Releases</a>.</p>
+        <p>Download the Apple Silicon installer or the experimental Windows test build from <a href="https://github.com/YuriBrunetto/buildsquire/releases">GitHub Releases</a>.</p>
       </div>
     </footer>
     <script src="./overlay-demo.js" defer></script>
+    <script src="./download.js" defer></script>
   </body>
 </html>

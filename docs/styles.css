@@ -273,6 +273,10 @@ h1, h2 {
   text-wrap: pretty;
 }
 
+.release-platform-all {
+  white-space: nowrap;
+}
+
 .code-link {
   display: inline-flex;
   align-items: center;
