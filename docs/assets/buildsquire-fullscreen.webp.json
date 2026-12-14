@@ -1,4 +1,4 @@
 {
-  "prompt": "Source: fullscreen Age of Empires II: Definitive Edition match with the Scout Rush overlay in the upper-right corner. The 3840x2160 capture buildsquire-fullscreen.png was downscaled to 1600x900 and converted with cwebp quality 82 on 2026-12-11.",
+  "prompt": "Source: fullscreen Age of Empires II: Definitive Edition match. The 3840x2160 capture buildsquire-fullscreen.png was downscaled to 1600x900 and converted with cwebp quality 82 on 2026-12-11. On 2026-12-14 the static Scout Rush overlay at x=1338, y=61, width 251, height 268 was replaced with the background color so the live HTML overlay demo sits on top of the capture.",
   "createdAt": "2026-12-11T14:08:12.000Z"
 }

@@ -124,7 +124,7 @@ Radius: control 8px, card 14px, button 12px, pill 999px, frame 16px, panel 20px
 North Star: "The Instrument Panel"
 Rules:
 - The One Gold Rule. `#f3b74c` marks the action that advances the build, the hero accent word, the capability line icons, and homepage links. Do not use it for body text or borders.
-- The One Primary Rule. On the homepage, only the hero download button uses the gold fill. The header Download is a secondary outline pill, and the code links are gold text links.
+- The One Primary Rule. On the homepage, only the hero download button uses the gold fill as a page action. The header Download is a secondary outline pill, and the code links are gold text links. The interactive overlay demo keeps the overlay's gold Next control inside its window.
 - The Green Progress Rule. `#6fe0a1` marks position: step counts, progress, and the current session.
 - The Numbers Line Up Rule. Every count, step number, and progress value uses tabular figures.
 - The No Shadow Rule. The app stays flat; only the homepage match frame carries a shadow.
@@ -132,7 +132,7 @@ Don't:
 - Don't use gold or mint as decoration. Gold is limited to the rule above; mint marks position only.
 - Don't add a third accent hue. Error `#ffab9a` is the only other warm color.
 - Don't add a shadow to a control or a card.
-- Don't put two gold-filled buttons in one viewport.
+- Don't put two gold-filled page actions in one viewport.
 - Don't use the pill radius in the app.
 - Don't load Asul in the app.
 - Don't center the launcher body text.

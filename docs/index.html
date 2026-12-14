@@ -68,24 +68,44 @@
         <figure class="match">
           <figcaption>
             <span>BuildSquire over a fullscreen Age of Empires II match.</span>
-            <span><strong>Step 1 of 16</strong> · Queue villagers and start two houses.</span>
           </figcaption>
-          <div class="match-proof">
-            <div class="match-frame">
-              <div class="build-rail" aria-hidden="true">
-                <span class="rail-label">Scout Rush <span class="rail-count">16 steps</span></span>
-                <span class="rail-item is-current"><span class="rail-dot"></span>Queue villagers</span>
-                <span class="rail-item">Three on sheep</span>
-                <span class="rail-item">First lumber camp</span>
-                <span class="rail-item">Add to wood</span>
-              </div>
+          <div class="match-frame">
+            <div class="match-stage">
               <picture>
                 <source media="(max-width: 640px)" srcset="./assets/buildsquire-overlay-crop.webp" width="400" height="640">
-                <img src="./assets/buildsquire-fullscreen.webp" width="1600" height="900" alt="BuildSquire's Scout Rush overlay near the upper-right corner of a fullscreen Age of Empires II match, clear of the game controls and minimap.">
+                <img src="./assets/buildsquire-fullscreen.webp" width="1600" height="900" alt="A fullscreen Age of Empires II match with BuildSquire's Scout Rush overlay near the upper-right corner, clear of the game controls and minimap.">
               </picture>
-            </div>
-            <div class="match-detail">
-              <img src="./assets/buildsquire-overlay-detail.webp" width="264" height="430" alt="Close view of the same match: the Scout Rush step text and the Next control at reading size.">
+              <div class="match-demo">
+                <div class="demo-window" id="demo-window" role="group" aria-label="Interactive Scout Rush overlay demo">
+                  <header class="demo-header">
+                    <p class="demo-title">Scout Rush</p>
+                    <button class="demo-control demo-icon-control" type="button" id="demo-close" aria-label="Close overlay demo">×</button>
+                  </header>
+                  <p class="demo-villagers" id="demo-villagers">3 villagers · Dark Age</p>
+                  <div class="demo-actions" id="demo-actions" role="region" aria-label="Step actions" tabindex="0">
+                    <ol class="demo-action-list" id="demo-action-list">
+                      <li>
+                        <span class="demo-action-text">Queue as many villagers at the Town Center as you can afford.</span>
+                      </li>
+                      <li>
+                        <span class="demo-action-text">Start two houses. Assign two villagers to one and the third villager to the other.</span>
+                        <p class="demo-follow-up">Follow up: Move the builders to sheep once their houses are done.</p>
+                      </li>
+                    </ol>
+                  </div>
+                  <div class="demo-nav">
+                    <div class="demo-status">
+                      <span id="demo-progress" aria-live="polite" aria-atomic="true">Step 1 of 16</span>
+                      <span class="demo-more" id="demo-more" hidden>Scroll for more</span>
+                    </div>
+                    <div class="demo-buttons">
+                      <button class="demo-control" type="button" id="demo-back" aria-disabled="true" tabindex="-1">Back</button>
+                      <button class="demo-control demo-control-primary" type="button" id="demo-next">Next</button>
+                    </div>
+                  </div>
+                </div>
+                <button class="demo-control demo-reopen" type="button" id="demo-reopen" hidden>Show overlay demo</button>
+              </div>
             </div>
           </div>
         </figure>
@@ -186,5 +206,6 @@
         <p>Download the Apple Silicon installer from <a href="https://github.com/YuriBrunetto/buildsquire/releases/latest">GitHub Releases</a>.</p>
       </div>
     </footer>
+    <script src="./overlay-demo.js" defer></script>
   </body>
 </html>
