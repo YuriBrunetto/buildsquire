@@ -1,9 +1,9 @@
 // Pin the release assets here so the homepage matches the published releases.
 const releases = {
   macos: {
-    href: "https://github.com/YuriBrunetto/buildsquire/releases/download/v0.1.0/BuildSquire_0.1.0_aarch64.dmg",
+    href: "https://github.com/YuriBrunetto/buildsquire/releases/download/v0.2.0/BuildSquire_0.2.0_aarch64.dmg",
     label: "Download for Apple Silicon",
-    meta: "v0.1.0 · macOS · Apple Silicon (.dmg)",
+    meta: "v0.2.0 · macOS · Apple Silicon (.dmg)",
   },
   windows: {
     href: "https://github.com/YuriBrunetto/buildsquire/releases/download/v0.1.0-windows.1/BuildSquire_0.1.0_x64-setup.exe",
